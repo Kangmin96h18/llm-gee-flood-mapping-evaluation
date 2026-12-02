@@ -140,8 +140,11 @@ def study_area(root):
 
     legend = by_id(root, "text_34")
     del legend[:]
-    for index, caption in enumerate(("Study window", "40.96 × 40.96 km",
-                                      "(25.45 × 25.45 mi)")):
+    nominal_km = 50
+    nominal_mi = nominal_km / MILE_KM
+    captions = ("Nominal study window", f"{nominal_km} × {nominal_km} km",
+                f"({nominal_mi:.2f} × {nominal_mi:.2f} mi)")
+    for index, caption in enumerate(captions):
         label(legend, caption, 43.488, 305.28 + index * 10.04066, 8.8,
               anchor="start", fill="#20313f")
 
