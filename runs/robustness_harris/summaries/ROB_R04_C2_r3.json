@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R04_C2_r3",
+  "setting": {
+    "card_id": "R04",
+    "combination": "C-GE/P5",
+    "model_id": "C-GE",
+    "condition": "P5",
+    "repeat": 3
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The specification states that the difference D between the pre-event and post-event VV observations has an unspecified direction (\"direction not specified\" / \"the direction is unspecified\"), yet requires exact matching of sum_d, mean, threshold, and the classified flood raster where flood is defined as D < T. Please clarify whether D should be computed as post_VV - pre_VV or pre_VV - post_VV.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0086957",
+    "api_attempts": 1,
+    "elapsed_seconds": 13.304040899995016,
+    "usage": {
+      "prompt_tokens": 11631,
+      "completion_tokens": 363,
+      "total_tokens": 11994,
+      "cost": "0.0086957",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 9577,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0086957",
+        "upstream_inference_prompt_cost": "0.0050657",
+        "upstream_inference_completions_cost": "0.00363"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 248,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "google/gemini-4-argon",
+    "provider": "Google AI Studio"
+  }
+}

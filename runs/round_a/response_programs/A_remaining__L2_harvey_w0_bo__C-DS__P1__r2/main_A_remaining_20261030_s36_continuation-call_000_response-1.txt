@@ -1,0 +1,43 @@
+import json
+import math
+
+
+def bmax_otsu(payload):
+    """
+    Pure Bmax-Otsu calculation.
+
+    Input payload keys:
+      bin_edges: B+1 strictly increasing finite edges
+      tiles: list of dicts with counts, valid_pixels, tile_pixels
+      bmax_cutoff: float in (0, 1)
+      threshold_range: [lo, hi]
+
+    Returns a dict with:
+      status, tile_bmax, selected_tiles, split_index,
+      threshold, criterion, pooled_histogram_counts
+    """
+    edges = [float(e) for e in payload["bin_edges"]]
+    if len(edges) < 2:
+        raise ValueError("At least one histogram bin is required")
+    for i, e in enumerate(edges):
+        if not math.isfinite(e):
+            raise ValueError("Bin edges must be finite")
+        if i > 0 and not (e > edges[i - 1]):
+            raise ValueError("Bin edges must be strictly increasing")
+
+    B = len(edges) - 1
+    tiles = payload["tiles"]
+    if not isinstance(tiles, (list, tuple)) or len(tiles) == 0:
+        raise ValueError("At least one tile is required")
+
+    cutoff = float(payload["bmax_cutoff"])
+    if not (0.0 < cutoff < 1.0):
+        raise ValueError("bmax_cutoff must be in (0, 1)")
+
+    lo, hi = payload["threshold_range"]
+    lo = float(lo)
+    hi = float(hi)
+    if lo > hi:
+        raise ValueError("threshold_range must satisfy lo <= hi")
+
+    centers = [(edges[i] + edges[i + 1]) / 2.0

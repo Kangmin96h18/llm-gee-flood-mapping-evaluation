@@ -1,0 +1,104 @@
+{
+  "run_id": "B__L2_harvey_galveston_cd__C-OA__P3__r2",
+  "slot_id": "B__L2_harvey_galveston_cd__C-OA__P3__r2",
+  "setting": {
+    "sequence_number": 205,
+    "model_id": "C-OA",
+    "model": "openai/gpt-6.1-sol",
+    "condition": "P3",
+    "task_id": "L2_harvey_galveston_cd",
+    "level": "L2",
+    "planned_replicate": 2,
+    "n_versions": 2,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "openai/gpt-6.1-sol",
+    "input_tokens": 38869,
+    "output_tokens": 2226,
+    "api_calls": 2,
+    "model_actual_usd": "0.0308551",
+    "actual_openrouter_cost_usd": "0.0308551",
+    "actual_cost_complete": true,
+    "known_actual_subtotal_usd": "0.0308551",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 156.86115639994387
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nTraceback (most recent call last):\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 359, in _execute_cloud_call\r\n    return call.execute(num_retries=num_retries)\r\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\_helpers.py\", line 130, in positional_wrapper\r\n    return wrapped(*args, **kwargs)\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\http.py\", line 938, in execute\r\n    raise HttpError(resp, content, uri=self.uri)\r\ngoogleapiclient.errors.HttpError: <HttpError 400 when requesting REDACTED_URL returned \"Reducer.combine: Duplicate output name: 'sum'.\". Details: \"Reducer.combine: Duplicate output name: 'sum'.\">\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 14, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 126, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 77, in main\r\n    ).getInfo()\r\n      ~~~~~~~^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\computedobject.py\", line 108, in getInfo\r\n    return data.computeValue(self)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 1080, in computeValue\r\n    return _execute_cloud_call(\r\n           ~~~~~~~~~~~~~~~~~~~^\r\n        _get_cloud_projects()\r\n        ^^^^^^^^^^^^^^^^^^^^^\r\n        .value()\r\n        ^^^^^^^^\r\n        .compute(body=body, project=_get_projects_path(), prettyPrint=False)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    )['result']\r\n    ^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 361, in _execute_cloud_call\r\n    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nee.ee_exception.EEException: Reducer.combine: Duplicate output name: 'sum'.\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/B__L2_harvey_galveston_cd__C-OA__P3__r2/v0.py",
+      "archived_sha256": "2c8070e2d34c16a05253493cd90cea650b6135065b1ff28dc6d36fc30bb2a9b8",
+      "source_sha256": "2c8070e2d34c16a05253493cd90cea650b6135065b1ff28dc6d36fc30bb2a9b8",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": true,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "n_equal": true,
+          "mean_equal": true,
+          "std_equal": true,
+          "threshold_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 131.3211151000578
+        },
+        "agreement": {
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 1
+          }
+        }
+      },
+      "program": "programs/B__L2_harvey_galveston_cd__C-OA__P3__r2/v1.py",
+      "archived_sha256": "e02fedc26a0c0823969f46e0627e01a01454e5f7537b202f2a291611cb885f5a",
+      "source_sha256": "e02fedc26a0c0823969f46e0627e01a01454e5f7537b202f2a291611cb885f5a",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 1,
+  "final_program": "programs/B__L2_harvey_galveston_cd__C-OA__P3__r2/final.py",
+  "last_generated_program": "programs/B__L2_harvey_galveston_cd__C-OA__P3__r2/v1.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "user_confirmed": true
+  }
+}

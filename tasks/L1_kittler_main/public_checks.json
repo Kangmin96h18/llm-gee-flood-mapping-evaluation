@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "name": "public_ordinary",
+      "description": "four-bin ordinary histogram",
+      "input": {"bin_edges": [0, 1, 2, 3, 4], "counts": [1, 2, 3, 4]},
+      "expect": {"status": "OK", "split_index": 1, "threshold": 2}
+    },
+    {
+      "name": "public_all_zero",
+      "description": "all-zero histogram",
+      "input": {"bin_edges": [0, 1, 2, 3, 4], "counts": [0, 0, 0, 0]},
+      "expect": {"status": "NO_VALID_SPLIT"}
+    }
+  ]
+}

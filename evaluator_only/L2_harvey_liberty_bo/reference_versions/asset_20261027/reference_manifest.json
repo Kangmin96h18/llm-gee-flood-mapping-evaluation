@@ -1,0 +1,87 @@
+{
+  "task_id": "L2_harvey_liberty_bo",
+  "created_utc": "2026-10-27T11:42:21.342732+00:00",
+  "review_status": "pending LONGRUN review",
+  "county_mask_status": "asset_verified",
+  "identity": "personal GEE account, deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "1c50ba650fe771d07312b2a98c2c6a11be770fe671f48477b6d2b94c52f1d17d",
+    "post_water.tif": "76a0d077aa58c1009e3af52cc9b0928716ce17c23c14d00d1fd469a2fd36de59",
+    "pre_water.tif": "833c7eb8e3f634cf43ae0abd364c50a731466662c856ab9bf262076cf2f2072c",
+    "result.json": "4c8f41aa32cf87fa342e5cd6d1782b6851fa05ec1e620300b7d8879e2684fd75"
+  },
+  "triple_check": {
+    "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\triple_verification.json",
+    "sha256": "bb4bd7205b0be2a48749e4e789616f75f0ddc8675a49717d1cf5ea19d05c6b65",
+    "location": "$"
+  },
+  "local_check": {
+    "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\local_verification\\comparison.json",
+    "sha256": "449803ea58f231e659a107837d5a4c1cef8ede964d09b09c5fc63f3a1b13e022"
+  },
+  "input_domains": {
+    "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\input_domains.npz",
+    "sha256": "6804e3e7d3e32063cc5b64ee45509acb2675e4385b740d5dfdadd3b93ffe6969",
+    "location": "$"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\harvey_liberty\\pre_VV_float64.tif",
+        "sha256": "8f2bf49db852024a2e713cfc2be90ae373b1510a1e603ff0a325aa9417615ef5",
+        "location": "$"
+      },
+      "post": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\harvey_liberty\\post_VV_float64.tif",
+        "sha256": "f2089a3f292f6dabca4938551af23e37088859b25e30c9910fa7eb41088b36d0",
+        "location": "$"
+      }
+    },
+    "input_domains": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\input_domains.npz",
+    "counts": {
+      "C": 10694951,
+      "pre": 10691525,
+      "post": 10693893,
+      "both": 10691525,
+      "jrc_known": 10694912,
+      "permanent": 72531
+    }
+  },
+  "GEE_runs": {
+    "primary1": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\reference_runs\\run_19",
+    "primary2": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\reference_runs\\run_20",
+    "alternative": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\reference_runs\\run_21"
+  },
+  "asset_verification": {
+    "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_17\\harvey_liberty\\verification.json",
+    "sha256": "1e72e19324e1c2ff093cadae71d66a0f4cd3647a8877582b4182d5f8c3e16bbf",
+    "location": "$"
+  },
+  "source_code": {
+    "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\reference_solution.py",
+    "sha256": "560f9545349bba6e41bb901cf06ce082bae995497480538ae079e8110ffc90fb",
+    "location": "$"
+  },
+  "alternative_code": {
+    "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\alternative_solution.py",
+    "sha256": "3f5f5567a29cdde84b34c28dfa9f563fc8c0b3bc6939f0a072691e5c97d028c8",
+    "location": "$"
+  },
+  "GEE_run_records": {
+    "19": {
+      "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\reference_runs\\run_19\\verification.json",
+      "sha256": "78289906e4bac8ddd422e66be07b19bc54972cbae17dd27b9d5d70687547bfb4",
+      "location": "$"
+    },
+    "20": {
+      "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\reference_runs\\run_20\\verification.json",
+      "sha256": "6beec0a4d5a2e85de4905f8c49a2b02ec46137e26b1d2cf8a053df3de3c5d885",
+      "location": "$"
+    },
+    "21": {
+      "path": "evaluator_only\\L2_harvey_liberty_bo\\reference_versions\\asset_20261027\\reference_runs\\run_21\\verification.json",
+      "sha256": "db45649c2a6f39d0dbdb14b637f8900167c44e255901e7b9bbed6d41d7fb4b2b",
+      "location": "$"
+    }
+  }
+}

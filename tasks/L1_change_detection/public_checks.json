@@ -1,0 +1,82 @@
+{
+ "checks": [
+  {
+   "name": "public_ordinary",
+   "description": "six pixels with one gap and one permanent-water pixel",
+   "input": {
+    "pre_db": [
+     -10.0,
+     -10.0,
+     -10.0,
+     -10.0,
+     -10.0,
+     null
+    ],
+    "post_db": [
+     -10.0,
+     -10.5,
+     -9.5,
+     -16.0,
+     -16.0,
+     -16.0
+    ],
+    "jrc_known": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "permanent": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "k": 1.0
+   },
+   "expect": {
+    "status": "OK",
+    "n": 5,
+    "flood": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     null
+    ]
+   }
+  },
+  {
+   "name": "public_no_valid",
+   "description": "no pixel is valid on both dates",
+   "input": {
+    "pre_db": [
+     null,
+     -10.0
+    ],
+    "post_db": [
+     -12.0,
+     null
+    ],
+    "jrc_known": [
+     true,
+     true
+    ],
+    "permanent": [
+     false,
+     false
+    ],
+    "k": 1.5
+   },
+   "expect": {
+    "status": "NO_VALID_PIXELS",
+    "n": 0
+   }
+  }
+ ]
+}

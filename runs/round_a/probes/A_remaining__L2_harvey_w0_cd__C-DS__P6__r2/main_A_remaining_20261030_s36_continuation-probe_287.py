@@ -1,0 +1,13 @@
+import ee
+geom = ee.Geometry.Rectangle([0, -100, 100, 0], proj=ee.Projection('EPSG:5070'), geodesic=False)
+img = ee.Image.constant([1.0, 2.0]).rename(['d', 'd2'])
+args = dict(geometry=geom, crs='EPSG:5070', crsTransform=[10, 0, 0, 0, -10, 0], maxPixels=10000000, tileScale=4, bestEffort=False)
+r1 = ee.Reducer.sum().unweighted().combine(ee.Reducer.count().unweighted(), sharedInputs=True)
+print('shared', img.reduceRegion(reducer=r1, **args).getInfo())
+r2 = ee.Reducer.sum().unweighted()
+print('sum', img.reduceRegion(reducer=r2, **args).getInfo())
+r3 = ee.Reducer.count().unweighted()
+print('cnt', img.reduceRegion(reducer=r3, **args).getInfo())
+r4 = ee.Reducer.sum().unweighted().combine(ee.Reducer.count().unweighted(), sharedInputs=True)
+img4 = img.updateMask(ee.Image.constant(1).lt(0))
+print('empty', img4.reduceRegion(reducer=r4, **args).getInfo())

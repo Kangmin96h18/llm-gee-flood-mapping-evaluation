@@ -1,0 +1,9 @@
+{
+  "id": "L2_harvey_w1_ki",
+  "level": "L2",
+  "contract": "kittler_main",
+  "card": "card.md",
+  "demo": null,
+  "public_checks": null,
+  "timeout_s": 1200
+}

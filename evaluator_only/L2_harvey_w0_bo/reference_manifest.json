@@ -1,0 +1,76 @@
+{
+  "task_id": "L2_harvey_w0_bo",
+  "created_utc": "2026-10-22T08:24:31.415566+00:00",
+  "review_status": "pending external overnight review",
+  "identity": "personal GEE account; deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "38ef1db3f14519992e4d63e3c1d0f5ae8056f3de99b18f64d80a64a1ef76a07b",
+    "post_water.tif": "38ef1db3f14519992e4d63e3c1d0f5ae8056f3de99b18f64d80a64a1ef76a07b",
+    "pre_water.tif": "4bf8890365acc7b7b47e09d3f95a7cc30fe25d52d6cc0f21cb403bf4d9d89306",
+    "result.json": "00b6d3aff7f7ef00e47f9a182aa9339a20291400c87b87d9e092fab545750e05"
+  },
+  "triple_check": "evaluator_only\\overnight_20261022\\triple_checks\\L3_harvey_w0_bo.json",
+  "local_check": "evaluator_only\\overnight_20261022\\local_checks\\L3_harvey_w0_bo\\comparison.json",
+  "GEE_runs": {
+    "primary1": "evaluator_only\\overnight_20261022\\gee_runs\\run_03_20261022T080206_157011Z",
+    "primary2": "evaluator_only\\overnight_20261022\\gee_runs\\run_04_20261022T080421_342956Z",
+    "alternative": "evaluator_only\\overnight_20261022\\gee_runs\\run_05_20261022T080615_895818Z"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\n2_bin_diagnosis\\runs\\run1_20261022T065601_543287Z\\pre_W0_VV_float64.tif",
+        "sha256": "d4928e7320d06729a83e74606d0bfea9fffc5a2e9a84307037085f911cf222a6"
+      },
+      "post": {
+        "path": "evaluator_only\\n2_bin_diagnosis\\runs\\run1_20261022T065601_543287Z\\post_W0_VV_float64.tif",
+        "sha256": "f53668fece980d6c1ea6695bb7c8878de7b6533bd29b7f05b3760aed75766f8e"
+      }
+    },
+    "input_domains": "evaluator_only\\overnight_20261022\\gee_runs\\run_02_20261022T075419_717848Z\\W0\\input_domains.npz",
+    "input_bits": "evaluator_only\\overnight_20261022\\gee_runs\\run_02_20261022T075419_717848Z\\W0\\input_bits.tif",
+    "input_bits_sha256": "51cb6b226ef7eac016648910ae92281d9593f437aceff264a15d32fc3b3c8485",
+    "counts": {
+      "C": 13129423,
+      "pre_valid_C": 13129423,
+      "post_valid_C": 13129423,
+      "JRC_known_C": 13129390
+    }
+  },
+  "input_domains_sha256": "bbd13847e852912ee5c69399920ddec9ce5ec9f9494a4b4ebb0476214158ba6e",
+  "cems_source": "SOURCE_WORKSPACE/deliverables\\Harris_CEMS_Validation_20261014\\reference\\reference_labels.tif",
+  "cems_source_sha256": "4d8261dfacf296846757341e9509ef68cc17c49077254954632b1f2730edd38f",
+  "cems_window_sha256": "dc662ac4566a0303ab8ee52936df3d1a9c9223fa95b649cf62eecfc5c043292b",
+  "reference_vs_cems": {
+    "status": "reported",
+    "coverage": 0.8381238078779243,
+    "metrics": {
+      "counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 0,
+        "U1": 294940,
+        "U0": 10709142,
+        "reference_unknown_pred_pos": 0,
+        "reference_unknown_pred_neg": 0,
+        "reference_unknown_pred_unknown": 0
+      },
+      "classified_coverage": 0.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null,
+      "scores_conditional_on_classified": true,
+      "full_domain_recall": 0.0,
+      "coverage_aware_f1": 0.0,
+      "coverage_aware_iou": 0.0,
+      "undefined": {
+        "precision": "zero denominator",
+        "recall": "zero denominator",
+        "f1": "zero denominator",
+        "iou": "zero denominator"
+      }
+    }
+  }
+}

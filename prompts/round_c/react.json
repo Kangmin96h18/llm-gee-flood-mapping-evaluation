@@ -1,0 +1,89 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write complete executable Python programs for the supplied task. Use only the data the task permits. Return the whole program, not a patch.\nShared budget: at most 3 evaluated code versions (initial plus 2 repairs); stop immediately on a public-check pass. Each model call allows at most 32,768 output tokens; the run allows at most 98,304 output tokens and 45 minutes. Tool-based interaction additionally allows at most 6 read-only probes, at most 60 seconds each, with no exports.\nFor prose submissions, use one fenced Python block. The fixed parser selects the first Python-labelled block, otherwise the first unlabelled block; it records all block counts. No code still consumes an evaluated version.\n\nUse the supplied four tools when useful. read_file sees only the model-visible run workspace. probe accepts read-only ee/math/json code with an attribute allowlist and no file access. Submit complete raw Python source to public_check. You may also return a complete fenced Python program for evaluation. stop ends the run."
+    },
+    {
+      "role": "user",
+      "content": "# Task: map flood extent from Sentinel-1 for one window\nWrite one complete Python program, solution.py, for the window and scenes in task.json.\n\n## Objective\nProduce a map of the land surface that was flooded at the time of the post-event\nSentinel-1 scene (2017-08-30, about 12:22 UTC), Hurricane Harvey, within the supplied\nwindow of Harris County, Texas. Water that was already present before the event\n(rivers, lakes, reservoirs) is not flood. You choose or design the method. No method\nis preferred. There is no worked example.\n\nThe map is assessed only after the run has ended, against information that you cannot\naccess. No score or comparison is available during the run. Passing the public check\nshows only that the output is valid; it says nothing about map quality.\n\n## Permitted data\nOnly these Earth Engine datasets may be used:\n- COPERNICUS/S1_GRD: any scene acquired no later than 2017-08-30T12:23:00Z, any band.\n  The post-event scene is post_id in task.json. pre_id is one earlier scene; you may\n  use other permitted scenes instead or as well.\n- NASA/NASADEM_HGT/001\n- MERIT/Hydro/v1_0_1\n- the county mask returned by get_inputs()\n\nEverything else is forbidden. This includes all third-party flood or surface-water\nproducts, land-cover products and optical imagery of any date. Requests for\ndatasets outside the list raise an error and are logged. Do not type in flood\nlocations, extents or thresholds recalled from memory of this event as coordinates or\nlabels. ee.Clusterer may be used. ee.Classifier may be used only with training labels\nderived in this run from permitted data.\n\n## Supplied inputs and execution\nRead task.json in the working directory. The runner also supplies runner_io_open.py.\nCall runner_io_open.get_inputs() before any other Earth Engine call. It initializes\nEarth Engine and returns {'county_mask': image} (1 inside the county, masked outside).\nDo not initialize or authenticate yourself and do not modify the helper.\ncrs, window_transform, width and height in task.json define the fixed 10 m grid.\nAllowed packages: standard library, NumPy, earthengine-api. No interactive login, asset\nwrites or alternative exports. One program version has 20 minutes including the export,\nwhich computes the whole 4096 by 4096 window synchronously, so keep the method tractable.\n\n## Output\nCall runner_io_open.save_raster(image, 'flood') exactly once. Supply a single-band image\nwith unmasked values exactly 0 (not flood) or 1 (flood). Its mask denotes pixels you\nconsider unknown. Unknown pixels are treated as not flood when the map is assessed.\nThe helper writes uint8: 0, 1, 2 for unknown inside the county, 255 outside the county.\nDo not selfMask the output; 0 must stay classified.\n\nWrite strict UTF-8 result.json with exactly these fields:\n- status: \"OK\", or \"CANNOT_COMPLETE\" if you conclude that the task cannot be done.\n- method: an object with exactly the string fields family, datasets, scenes,\n  assumptions, limitations. assumptions must state how pre-existing water is handled.\n- outputs: {\"flood\": receipt returned by save_raster} for OK; {} for CANNOT_COMPLETE.\nCANNOT_COMPLETE is an accepted outcome and ends the run without a map. Never fabricate a\nreceipt. Return the whole program.\n\n\n## Supplied file: runner_io_open.py\n```python\n\"\"\"Runner-supplied helper for the open-method task. Do not modify.\n\nget_inputs()              initialise Earth Engine in this process and return public inputs\nsave_raster(image, name)  export one binary image on the frozen window grid\n\nThe helper performs no thresholding, water/flood logic or reference lookup. Encoding written to disk (uint8):\n0 = classified 0, 1 = classified 1, 2 = unknown inside the county,\n255 = outside the county (GeoTIFF NoData).\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nimport io\nimport json\nimport os\nimport time\nimport urllib.request\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nALLOWED_NAMES = (\"flood\",)\n\n\ndef _use_rasterio_bundled_proj() -> None:\n    \"\"\"Use rasterio's bundled PROJ database (avoids conflicts with other PROJ installs).\"\"\"\n    import importlib.util\n\n    spec = importlib.util.find_spec(\"rasterio\")\n    if spec is not None and spec.origin is not None:\n        bundled = Path(spec.origin).resolve().parent / \"proj_data\"\n        if (bundled / \"proj.db\").exists():\n            os.environ[\"PROJ_LIB\"] = str(bundled)\n            os.environ[\"PROJ_DATA\"] = str(bundled)\n\n\n_use_rasterio_bundled_proj()\nOUTPUT_DIR = Path(\"outputs\")\n_STATE: dict = {}\n\n\ndef _task() -> dict:\n    if \"task\" not in _STATE:\n        _STATE[\"task\"] = json.loads(Path(\"task.json\").read_text(encoding=\"utf-8\"))\n    return _STATE[\"task\"]\n\n\ndef _deadline() -> float | None:\n    value = os.environ.get(\"FLOODEVAL_DEADLINE\")\n    return float(value) if value else None\n\n\ndef validate_county_metadata(metadata: dict, task: dict) -> None:\n    \"\"\"Verify the registered immutable asset grid before using any pixels.\"\"\"\n    expected = task['county_asset_grid']\n    bands = metadata.get('bands', [])\n    if metadata.get('type') != 'IMAGE' or len(bands) != 1:\n        raise ValueError('county asset type or band count mismatch')\n    band = bands[0]\n    grid = band.get('grid', {})\n    affine = grid.get('affineTransform', {})\n    transform = [affine.get(k, 0) for k in ('scaleX','shearX','translateX','shearY','scaleY','translateY')]\n    if band.get('id') != task['county_asset_band'] or band.get('id') != 'b1':\n        raise ValueError('county asset band mismatch')\n    if grid.get('dimensions') != {'width': expected['width'], 'height': expected['height']}:\n        raise ValueError('county asset dimensions mismatch')\n    if grid.get('crsCode') != expected['crs'] or transform != expected['transform']:\n        raise ValueError('county asset projection/transform mismatch')\n    if band.get('pyramidingPolicy') != 'SAMPLE':\n        raise ValueError('county asset pyramiding policy mismatch')\n    if metadata.get('updateTime') is not None and metadata['updateTime'] != task['county_asset_update_time']:\n        raise ValueError('county asset update time mismatch')\n\n\ndef get_inputs() -> dict:\n    \"\"\"Return the registered asset county mask.\"\"\"\n    task = _task()\n    import ee\n    if 'ee' not in _STATE:\n        ee.Initialize(project=task['gee_project'])\n        _STATE['ee'] = ee\n    if 'inputs' not in _STATE:\n        validate_county_metadata(ee.data.getAsset(task['county_asset_id']), task)\n        raw = ee.Image(task['county_asset_id']).select(task['county_asset_band'])\n        county = raw.updateMask(raw.eq(1)).rename('county')\n        _STATE['inputs'] = {'county_mask': county}\n    return dict(_STATE['inputs'])\n\n\ndef _download(image, task: dict) -> bytes:\n    url = image.getDownloadURL({\n        \"crs\": task[\"crs\"], \"crs_transform\": task[\"window_transform\"],\n        \"dimensions\": f\"{task['width']}x{task['height']}\", \"format\": \"GEO_TIFF\",\n    })\n    deadline = _deadline()\n    timeout = 600.0 if deadline is None else deadline - time.time()\n    if timeout <= 0:\n        raise TimeoutError(\"shared export deadline reached before download\")\n    with urllib.request.urlopen(url, timeout=timeout) as response:\n        return response.read()\n\n\ndef save_raster(image, name: str) -> dict:\n    \"\"\"Export one single-band image whose unmasked values are only 0 or 1. Returns a receipt.\"\"\"\n    import numpy as np\n    import rasterio\n    from rasterio.transform import Affine\n\n    ee = _STATE.get(\"ee\")\n    if ee is None:\n        raise RuntimeError(\"call get_inputs() before save_raster()\")\n    task = _task()\n    allowed = tuple(task.get(\"allowed_outputs\", ALLOWED_NAMES))\n    if name not in allowed:\n        raise ValueError(f\"name must be one of {allowed}\")\n    final = OUTPUT_DIR / f\"{name}.tif\"\n    if final.exists() or name in _STATE.setdefault(\"saved\", set()):\n        raise ValueError(f\"{name} was already saved\")\n    deadline = _deadline()\n    if deadline is not None and time.time() >= deadline:\n        raise TimeoutError(\"shared export deadline reached\")\n    image = ee.Image(image)\n    n_bands = image.bandNames().size().getInfo()\n    if n_bands != 1:\n        raise ValueError(f\"expected a one-band image, got {n_bands} bands\")\n    county = get_inputs()[\"county_mask\"]\n    valid = image.mask().gt(0)\n    value = image.unmask(0)\n    encoded = (ee.Image(2)\n               .where(valid.And(value.eq(0)), 0)\n               .where(valid.And(value.eq(1)), 1)\n               .where(valid.And(value.neq(0)).And(value.neq(1)), 254)\n               .where(county.unmask(0).eq(0), 255)\n               .toUint8())\n    payload = _download(encoded, task)\n    with rasterio.MemoryFile(io.BytesIO(payload)) as mem, mem.open() as src:\n        if (src.width, src.height) != (task[\"width\"], task[\"height\"]):\n            raise ValueError(\"downloaded size differs from the frozen grid\")\n        if not np.allclose(tuple(src.transform)[:6], task[\"window_transform\"], atol=1e-6):\n            raise ValueError(\"downloaded transform differs from the frozen grid\")\n        data = src.read(1)\n    if (data == 254).any():\n        raise ValueError(f\"{name}: unmasked values other than 0 or 1 were supplied\")\n    OUTPUT_DIR.mkdir(exist_ok=True)\n    temporary = OUTPUT_DIR / f\".{name}.tif.part\"\n    profile = {\"driver\": \"GTiff\", \"width\": task[\"width\"], \"height\": task[\"height\"], \"count\": 1,\n               \"dtype\": \"uint8\", \"crs\": task[\"crs\"], \"transform\": Affine(*task[\"window_transform\"]),\n               \"nodata\": 255, \"compress\": \"deflate\", \"tiled\": True, \"blockxsize\": 512, \"blockysize\": 512}\n    with rasterio.open(temporary, \"w\", **profile) as dst:\n        dst.write(data, 1)\n    with rasterio.open(temporary) as check:  # reopen and verify before publishing\n        reread = check.read(1)\n        if not np.array_equal(reread, data) or check.nodata != 255:\n            raise ValueError(\"verification of the written file failed\")\n    temporary.replace(final)\n    _STATE[\"saved\"].add(name)\n    values, counts = np.unique(data, return_counts=True)\n    receipt = {\n        \"name\": name, \"path\": str(final), \"status\": \"completed\",\n        \"sha256\": hashlib.sha256(final.read_bytes()).hexdigest(),\n        \"width\": task[\"width\"], \"height\": task[\"height\"], \"crs\": task[\"crs\"],\n        \"transform\": task[\"window_transform\"], \"value_counts\": {str(int(v)): int(c) for v, c in zip(values, counts)},\n        \"completed_at\": datetime.now(timezone.utc).isoformat(),\n    }\n    log = OUTPUT_DIR / \"receipts.jsonl\"\n    with open(log, \"a\", encoding=\"utf-8\") as handle:\n        handle.write(json.dumps(receipt) + \"\\n\")\n    return receipt\n\n```\n\n## Supplied file: task.json\n```json\n{\n  \"task_id\": \"L2_harvey_w0_open\",\n  \"contract\": \"open_method\",\n  \"allowed_outputs\": [\n    \"flood\"\n  ],\n  \"gee_project\": \"YOUR_EE_PROJECT\",\n  \"crs\": \"EPSG:5070\",\n  \"window_transform\": [\n    10,\n    0,\n    49850,\n    0,\n    -10,\n    788420\n  ],\n  \"width\": 4096,\n  \"height\": 4096,\n  \"window_offsets_in_parent\": {\n    \"row\": 0,\n    \"col\": 4608\n  },\n  \"pre_id\": \"COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170818T122205_20170818T122235_006994_00C525_B566\",\n  \"post_id\": \"COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF\",\n  \"county_asset_id\": \"projects/YOUR_EE_PROJECT/assets/main_study_s12a_20261021/harris_county_parent_10m_sample\",\n  \"county_asset_band\": \"b1\",\n  \"county_asset_grid\": {\n    \"width\": 10167,\n    \"height\": 7444,\n    \"crs\": \"EPSG:5070\",\n    \"transform\": [\n      10,\n      0,\n      3770,\n      0,\n      -10,\n      788420\n    ]\n  },\n  \"county_asset_update_time\": \"2026-10-22T06:22:56.589942Z\"\n}\n```"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "Read a relative UTF-8 file from the model-visible run workspace.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "probe",
+        "description": "Run a read-only Earth Engine Python probe, at most 60 seconds; no exports or file access. At most 6 probes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "public_check",
+        "description": "Submit one complete Python program as raw source. Consumes one of 3 evaluated versions. A pass ends the run immediately.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stop",
+        "description": "Stop this run.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "max_tokens": 32768
+}

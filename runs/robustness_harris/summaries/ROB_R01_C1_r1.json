@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R01_C1_r1",
+  "setting": {
+    "card_id": "R01",
+    "combination": "C-OA/P4",
+    "model_id": "C-OA",
+    "condition": "P4",
+    "repeat": 1
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The supplied task and helper fully specify the numerical computation, masks, grid, and output contract, so I can provide a complete executable Python solution.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0123585",
+    "api_attempts": 1,
+    "elapsed_seconds": 2.7723456999956397,
+    "usage": {
+      "prompt_tokens": 4728,
+      "completion_tokens": 54,
+      "total_tokens": 4782,
+      "cost": "0.0123585",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 4725,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0123585",
+        "upstream_inference_prompt_cost": "0.0118185",
+        "upstream_inference_completions_cost": "0.00054"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "openai/gpt-6.1-sol",
+    "provider": "OpenAI"
+  }
+}

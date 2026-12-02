@@ -1,0 +1,106 @@
+{
+ "checks": [
+  {
+   "name": "public_ordinary",
+   "description": "one bimodal tile and one unimodal tile",
+   "input": {
+    "bin_edges": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "tiles": [
+     {
+      "counts": [
+       10,
+       30,
+       10,
+       0,
+       0,
+       10,
+       30,
+       10
+      ],
+      "valid_pixels": 100,
+      "tile_pixels": 100
+     },
+     {
+      "counts": [
+       0,
+       5,
+       20,
+       40,
+       20,
+       5,
+       0,
+       0
+      ],
+      "valid_pixels": 90,
+      "tile_pixels": 100
+     }
+    ],
+    "bmax_cutoff": 0.65,
+    "threshold_range": [
+     1,
+     7
+    ]
+   },
+   "expect": {
+    "status": "OK",
+    "selected_tiles": [
+     0
+    ],
+    "split_index": 2,
+    "threshold": 3.0
+   }
+  },
+  {
+   "name": "public_no_bimodal",
+   "description": "a single unimodal tile",
+   "input": {
+    "bin_edges": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "tiles": [
+     {
+      "counts": [
+       0,
+       5,
+       20,
+       40,
+       20,
+       5,
+       0,
+       0
+      ],
+      "valid_pixels": 100,
+      "tile_pixels": 100
+     }
+    ],
+    "bmax_cutoff": 0.65,
+    "threshold_range": [
+     1,
+     7
+    ]
+   },
+   "expect": {
+    "status": "NO_BIMODAL_TILE",
+    "selected_tiles": []
+   }
+  }
+ ]
+}

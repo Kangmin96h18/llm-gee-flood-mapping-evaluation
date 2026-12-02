@@ -1,0 +1,126 @@
+{
+  "_comment": "Main-study CANDIDATES (not yet frozen), all via OpenRouter so one tool-calling format serves ReAct. Tier-matched where possible (~$2/$10 per M tokens). Prices from the OpenRouter listing on 2026-10-21. Common cap 32768 output tokens, reasoning effort medium. Provider pinning is added by scripts/ping_main.cmd (pin-openrouter), which writes config/models_main_pinned.json. C-DS-alt is the pilot DeepSeek slug, kept only to check it is still served.",
+  "models": [
+    {
+      "id": "C-OA",
+      "provider": "openrouter",
+      "model": "openai/gpt-6.1-sol",
+      "max_output_tokens": 32768,
+      "temperature": null,
+      "reasoning": {
+        "effort": "medium"
+      },
+      "price_per_mtok": {
+        "input": 2.0,
+        "output": 10.0
+      },
+      "extra_body": {
+        "provider": {
+          "order": [
+            "OpenAI"
+          ],
+          "allow_fallbacks": false
+        }
+      }
+    },
+    {
+      "id": "C-CL",
+      "provider": "openrouter",
+      "model": "anthropic/claude-sonnet-5.5",
+      "max_output_tokens": 32768,
+      "temperature": null,
+      "reasoning": {
+        "effort": "medium"
+      },
+      "price_per_mtok": {
+        "input": 2.0,
+        "output": 10.0
+      },
+      "extra_body": {
+        "provider": {
+          "order": [
+            "Google"
+          ],
+          "allow_fallbacks": false
+        }
+      }
+    },
+    {
+      "id": "C-GE",
+      "provider": "openrouter",
+      "model": "google/gemini-4-argon",
+      "max_output_tokens": 32768,
+      "temperature": null,
+      "reasoning": {
+        "effort": "medium"
+      },
+      "price_per_mtok": {
+        "input": 2.0,
+        "output": 10.0
+      },
+      "extra_body": {
+        "provider": {
+          "order": [
+            "Google AI Studio"
+          ],
+          "allow_fallbacks": false
+        }
+      }
+    },
+    {
+      "id": "C-QW",
+      "provider": "openrouter",
+      "model": "qwen/qwen3.8-max-prime",
+      "max_output_tokens": 32768,
+      "temperature": null,
+      "reasoning": {
+        "effort": "medium"
+      },
+      "price_per_mtok": {
+        "input": 4.0,
+        "output": 12.0
+      },
+      "extra_body": {
+        "provider": {
+          "order": [
+            "Alibaba"
+          ],
+          "allow_fallbacks": false
+        }
+      }
+    },
+    {
+      "id": "C-DS",
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "max_output_tokens": 32768,
+      "temperature": null,
+      "reasoning": {
+        "effort": "medium"
+      },
+      "price_per_mtok": {
+        "input": 0.3,
+        "output": 1.2
+      },
+      "extra_body": {
+        "provider": {
+          "order": [
+            "Relace"
+          ],
+          "allow_fallbacks": false
+        }
+      }
+    },
+    {
+      "id": "C-DS-alt",
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "max_output_tokens": 32768,
+      "temperature": null,
+      "reasoning": {
+        "effort": "medium"
+      },
+      "price_per_mtok": {}
+    }
+  ]
+}

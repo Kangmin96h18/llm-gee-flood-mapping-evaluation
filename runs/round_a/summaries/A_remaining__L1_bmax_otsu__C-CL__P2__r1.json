@@ -1,0 +1,212 @@
+{
+  "run_id": "A_remaining__L1_bmax_otsu__C-CL__P2__r1",
+  "slot_id": "A__L1_bmax_otsu__C-CL__P2__rep1",
+  "setting": {
+    "full_plan_index": 61,
+    "model_id": "C-CL",
+    "condition": "P2",
+    "task_id": "L1_bmax_otsu",
+    "level": "L1",
+    "planned_replicate": 1,
+    "recorded_replicate": 1,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "input_tokens": 2605,
+    "output_tokens": 1390,
+    "unreceived_output_tokens": 0,
+    "api_calls": 1,
+    "model_actual_usd": "0.019110000",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 20.280929600005038
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nPublic check results:\n- public_ordinary (one bimodal tile and one unimodal tile): PASS\n- public_no_bimodal (a single unimodal tile): PASS"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "algorithmic_passed": 17,
+        "algorithmic_total": 17,
+        "invalid_input_passed": 3,
+        "invalid_input_total": 3,
+        "numerical_core_passed": true,
+        "automated_checks_passed": true,
+        "fixtures": [
+          {
+            "name": "ordinary_8_tiles",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "ineligible_bimodal_tile",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "eligibility_exactly_half",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "bmax_just_above_cutoff",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "bmax_just_below_cutoff",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "cutoff_not_075",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "no_bimodal_tile",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "degenerate_tiles",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "no_candidate_in_range",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "range_restricts_split",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "range_bound_inclusive",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "narrow_range",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "pooled_not_averaged",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "cutoff_input_0_5",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "exact_tie_pooled",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "nonuniform_bins",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "fractional_counts",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_length_mismatch",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_negative_count",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_valid_exceeds_tile",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          }
+        ]
+      },
+      "program": "programs/A_remaining__L1_bmax_otsu__C-CL__P2__r1/v0.py",
+      "archived_sha256": "3dec0c46b7cbeb519377dce6e6665738cc2202cb30c02fa1011843bfbf0dffb8",
+      "source_sha256": "3dec0c46b7cbeb519377dce6e6665738cc2202cb30c02fa1011843bfbf0dffb8",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/A_remaining__L1_bmax_otsu__C-CL__P2__r1/final.py",
+  "last_generated_program": "programs/A_remaining__L1_bmax_otsu__C-CL__P2__r1/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

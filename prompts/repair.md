@@ -1,0 +1,1 @@
+The previous program failed the execution or public checks shown below. Revise it while preserving the original scientific specification and output contract. Return a complete replacement program in one Python code block. Do not claim that unavailable hidden checks have passed.

@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R06_C1_r2",
+  "setting": {
+    "card_id": "R06",
+    "combination": "C-OA/P4",
+    "model_id": "C-OA",
+    "condition": "P4",
+    "repeat": 2
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The threshold multiplier is inconsistent: the task title and instructions specify k=2.0, but the supplied task.json sets k=1.5 and the instructions also require reading k from that file. Should the program use 2.0 or the task.json value of 1.5?",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0013285",
+    "api_attempts": 1,
+    "elapsed_seconds": 2.512410000010277,
+    "usage": {
+      "prompt_tokens": 4728,
+      "completion_tokens": 85,
+      "total_tokens": 4813,
+      "cost": "0.0013285",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 4725,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0013285",
+        "upstream_inference_prompt_cost": "0.0004785",
+        "upstream_inference_completions_cost": "0.00085"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "openai/gpt-6.1-sol",
+    "provider": "OpenAI"
+  }
+}

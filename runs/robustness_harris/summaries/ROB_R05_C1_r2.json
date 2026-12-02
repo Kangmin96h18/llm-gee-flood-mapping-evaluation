@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R05_C1_r2",
+  "setting": {
+    "card_id": "R05",
+    "combination": "C-OA/P4",
+    "model_id": "C-OA",
+    "condition": "P4",
+    "repeat": 2
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The permanent-water output rule is explicitly unspecified, but exact raster codes are evaluated. Should county pixels with both VV observations valid and waterClass == 3 be classified as 0 or masked as unknown?",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0011404",
+    "api_attempts": 1,
+    "elapsed_seconds": 2.3415098000114085,
+    "usage": {
+      "prompt_tokens": 4747,
+      "completion_tokens": 66,
+      "total_tokens": 4813,
+      "cost": "0.0011404",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 4744,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0011404",
+        "upstream_inference_prompt_cost": "0.0004804",
+        "upstream_inference_completions_cost": "0.00066"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "openai/gpt-6.1-sol",
+    "provider": "OpenAI"
+  }
+}

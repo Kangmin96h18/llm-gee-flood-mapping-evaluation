@@ -1,0 +1,8 @@
+{
+  "id": "L3_harris",
+  "level": "L3",
+  "card": "card.md",
+  "demo": "demo_otsu_gee.md",
+  "public_checks": null,
+  "timeout_s": 1200
+}

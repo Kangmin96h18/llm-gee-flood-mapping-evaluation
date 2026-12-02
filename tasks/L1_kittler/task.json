@@ -1,0 +1,8 @@
+{
+  "id": "L1_kittler",
+  "level": "L1",
+  "card": "card.md",
+  "demo": "demo_otsu.md",
+  "public_checks": "public_checks.json",
+  "timeout_s": 60
+}

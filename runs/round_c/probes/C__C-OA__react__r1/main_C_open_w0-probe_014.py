@@ -1,0 +1,13 @@
+import ee
+r=ee.Geometry.Rectangle([49850,747460,90810,788420], 'EPSG:5070',False)
+p=ee.Image('COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF').select(['VV','VH']).focal_median(20,'circle','meters')
+c=ee.ImageCollection('COPERNICUS/S1_GRD').filterBounds(r).filterDate('2017-07-20','2017-08-25').filter(ee.Filter.eq('relativeOrbitNumber_start',143)).filter(ee.Filter.eq('instrumentMode','IW')).select(['VV','VH'])
+b=c.median().setDefaultProjection(p.projection()).focal_median(20,'circle','meters')
+v=p.select('VV'); h=p.select('VH'); bv=b.select('VV'); bh=b.select('VH'); dv=v.subtract(bv); dh=h.subtract(bh)
+hand=ee.Image('MERIT/Hydro/v1_0_1').select('hnd')
+water=bv.lt(-15).And(bh.lt(-21.5))
+openf=(v.lt(-14).And(h.lt(-21)).And(dv.lt(-1.5).Or(dh.lt(-2.5)))).Or(v.lt(-12).And(h.lt(-18)).And(dv.lt(-3)).And(dh.lt(-2)))
+double=dv.gt(3).And(dv.subtract(dh).gt(2.5)).And(bh.gt(-20)).And(bv.lt(-6)).And(hand.lt(4))
+a=openf.And(water.Not()).rename('open').addBands(double.And(water.Not()).rename('double')).addBands(water.rename('water'))
+print(a.reduceRegion(ee.Reducer.mean(),r,60,crs='EPSG:5070',maxPixels=2000000).getInfo())
+print(hand.updateMask(double).reduceRegion(ee.Reducer.percentile([10,50,90]),r,60,crs='EPSG:5070',maxPixels=2000000).getInfo())

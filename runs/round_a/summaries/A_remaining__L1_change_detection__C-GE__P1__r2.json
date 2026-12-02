@@ -1,0 +1,171 @@
+{
+  "run_id": "A_remaining__L1_change_detection__C-GE__P1__r2",
+  "slot_id": "A__L1_change_detection__C-GE__P1__rep2",
+  "setting": {
+    "full_plan_index": 160,
+    "model_id": "C-GE",
+    "condition": "P1",
+    "task_id": "L1_change_detection",
+    "level": "L1",
+    "planned_replicate": 2,
+    "recorded_replicate": 2,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "google/gemini-4-argon",
+    "input_tokens": 1087,
+    "output_tokens": 1706,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 1,
+    "model_actual_usd": "0.019234000",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 23.048533100052737
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nPublic check results:\n- public_ordinary (six pixels with one gap and one permanent-water pixel): PASS\n- public_no_valid (no pixel is valid on both dates): PASS"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "algorithmic_passed": 11,
+        "algorithmic_total": 11,
+        "invalid_input_passed": 3,
+        "invalid_input_total": 3,
+        "numerical_core_passed": true,
+        "automated_checks_passed": true,
+        "fixtures": [
+          {
+            "name": "ordinary_400",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "large_5000",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "k_from_input",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "k_zero",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "stats_include_masked_jrc",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "small_sample",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "single_pixel",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "zero_variance_equality",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "no_valid_pixels",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "permanent_and_unknown",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "order_and_units",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_length_mismatch",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_negative_k",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_non_boolean_mask",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          }
+        ]
+      },
+      "program": "programs/A_remaining__L1_change_detection__C-GE__P1__r2/v0.py",
+      "archived_sha256": "afba969cde7aa1e0d0d8cdee86080e1663515d89c3f0e6815f3be4c95582fb17",
+      "source_sha256": "afba969cde7aa1e0d0d8cdee86080e1663515d89c3f0e6815f3be4c95582fb17",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/A_remaining__L1_change_detection__C-GE__P1__r2/final.py",
+  "last_generated_program": "programs/A_remaining__L1_change_detection__C-GE__P1__r2/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

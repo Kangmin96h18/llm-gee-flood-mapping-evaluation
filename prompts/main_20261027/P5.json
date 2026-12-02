@@ -1,0 +1,6 @@
+{
+  "condition": "P5",
+  "mode": "react",
+  "examples": 1,
+  "instruction": "Use the supplied four tools when useful. read_file sees only the model-visible run workspace. probe accepts read-only ee/math/json code with an attribute allowlist and no file access. Submit complete raw Python source to public_check. You may also return a complete fenced Python program for evaluation. stop ends the run."
+}

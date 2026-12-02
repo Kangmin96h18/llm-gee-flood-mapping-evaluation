@@ -1,0 +1,9 @@
+{
+  "id": "L2_harvey_w1_cd",
+  "level": "L2",
+  "contract": "change_detection",
+  "card": "card.md",
+  "demo": null,
+  "public_checks": null,
+  "timeout_s": 1200
+}

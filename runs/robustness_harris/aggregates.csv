@@ -1,0 +1,12 @@
+group,stratum,condition,planned,processed,valid_protocol,decision_match,passed
+all,all,,48,48,48,44,44
+model_and_condition,C-OA,P4,24,24,24,20,20
+card,R01,,6,6,6,6,6
+model_and_condition,C-GE,P5,24,24,24,24,24
+card,R02,,6,6,6,6,6
+card,R03,,6,6,6,6,6
+card,R04,,6,6,6,3,3
+card,R05,,6,6,6,5,5
+card,R06,,6,6,6,6,6
+card,R07,,6,6,6,6,6
+card,R08,,6,6,6,6,6

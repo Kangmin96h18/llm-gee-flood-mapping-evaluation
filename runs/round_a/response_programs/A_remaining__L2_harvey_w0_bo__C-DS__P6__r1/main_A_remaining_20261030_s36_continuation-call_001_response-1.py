@@ -1,0 +1,15 @@
+
+import ee, json
+p = ee.Projection('EPSG:5070')
+img = ee.Image('COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170818T122205_20170818T122235_006994_00C525_B566').select('VV')
+valid = ee.Image.constant(1).updateMask(img.mask()).rename('valid')
+stack = img.addBands(valid)
+comb = ee.Reducer.fixedHistogram(-40,10,256,False).unweighted().combine(ee.Reducer.count().unweighted(), sharedInputs=False)
+rect = ee.Geometry.Rectangle([49850, 783160, 54970, 788420], proj=p, geodesic=False)
+r = stack.reduceRegion(comb, geometry=rect, crs='EPSG:5070', crsTransform=[10,0,49850,0,-10,788420], maxPixels=100000000, tileScale=4, bestEffort=False)
+d = r.getInfo()
+print(sorted(d.keys()))
+h = d.get('VV')
+print(type(h), (len(h) if h is not None else None))
+print(h[:3] if h else h)
+print('valid', d.get('valid'))

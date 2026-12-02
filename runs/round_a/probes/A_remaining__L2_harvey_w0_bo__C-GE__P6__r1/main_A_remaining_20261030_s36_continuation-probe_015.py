@@ -1,0 +1,31 @@
+import ee
+
+crs = "EPSG:5070"
+tr = [10, 0, 49850, 0, -10, 788420]
+pre_id = "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170818T122205_20170818T122235_006994_00C525_B566"
+county_id = "projects/YOUR_EE_PROJECT/assets/main_study_s12a_20261021/harris_county_parent_10m_sample"
+
+county = ee.Image(county_id).select("b1")
+img = ee.Image(pre_id).select("VV").toDouble().updateMask(county)
+red = ee.Reducer.fixedHistogram(-40, 10, 256, False).unweighted().combine(
+    ee.Reducer.count().unweighted(), sharedInputs=True
+)
+
+res_list = [
+    img.reduceRegion(
+        reducer=red,
+        geometry=ee.Geometry.Rectangle(
+            [tr[2] + j * 5120, tr[5] - (i + 1) * 5120, tr[2] + (j + 1) * 5120, tr[5] - i * 5120],
+            proj=ee.Projection(crs),
+            geodesic=False
+        ),
+        crs=crs,
+        crsTransform=tr,
+        maxPixels=100000000,
+        tileScale=4,
+        bestEffort=False
+    ).getInfo()
+    for i in range(8) for j in range(8)
+]
+
+print("Done 64 tiles, non-empty:", sum(1 for r in res_list if (r.get("VV_count") or 0) > 0))

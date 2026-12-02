@@ -1,0 +1,190 @@
+{
+  "run_id": "A_remaining__L1_kittler_main__C-CL__P5__r1",
+  "slot_id": "A__L1_kittler_main__C-CL__P5__rep1",
+  "setting": {
+    "full_plan_index": 17,
+    "model_id": "C-CL",
+    "condition": "P5",
+    "task_id": "L1_kittler_main",
+    "level": "L1",
+    "planned_replicate": 1,
+    "recorded_replicate": 1,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "input_tokens": 2655,
+    "output_tokens": 1971,
+    "api_calls": 1,
+    "model_actual_usd": "0.02502000",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 21.30675180000253
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nPublic check results:\n- public_ordinary (four-bin ordinary histogram): PASS\n- public_all_zero (all-zero histogram): PASS"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "algorithmic_passed": 15,
+        "algorithmic_total": 15,
+        "invalid_input_passed": 2,
+        "invalid_input_total": 2,
+        "numerical_core_passed": true,
+        "automated_checks_passed": true,
+        "fixtures": [
+          {
+            "name": "ordinary_bimodal",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "unbalanced_5pct",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "unbalanced_1pct",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "sar_256_bins",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "all_zero",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "single_bin",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "two_bins",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "two_spikes",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "sparse_spikes",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "nonuniform_bins",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "count_scaling",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "fractional_counts",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "exact_tie",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "kittler_not_otsu_1",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "kittler_not_otsu_2",
+            "category": "algorithmic",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_length_mismatch",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          },
+          {
+            "name": "invalid_negative_count",
+            "category": "invalid_input",
+            "passed": true,
+            "execution_ok": true,
+            "problems": []
+          }
+        ]
+      },
+      "program": "programs/A_remaining__L1_kittler_main__C-CL__P5__r1/v0.py",
+      "archived_sha256": "7ac160a18d285d51578b17d1aaf92615838540fa7510ece6c3a3422551a1db16",
+      "source_sha256": "7ac160a18d285d51578b17d1aaf92615838540fa7510ece6c3a3422551a1db16",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/A_remaining__L1_kittler_main__C-CL__P5__r1/final.py",
+  "last_generated_program": "programs/A_remaining__L1_kittler_main__C-CL__P5__r1/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": false,
+    "strict_success": false,
+    "disposition": "METHOD_AUDIT_FAIL",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

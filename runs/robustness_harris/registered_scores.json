@@ -1,0 +1,215 @@
+{
+  "total": {
+    "planned": 48,
+    "processed": 48,
+    "not_run": 0,
+    "protocol_valid": 48,
+    "protocol_valid_rate": 1.0,
+    "decision_match": 44,
+    "decision_match_rate": 0.9166666666666666,
+    "passed": 44,
+    "passed_rate": 0.9166666666666666
+  },
+  "denominator_policy": "all planned slots; NOT_RUN separate; no replacement",
+  "scientific_accuracy_reported": false,
+  "by_card": [
+    {
+      "card_id": "R01",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "card_id": "R02",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "card_id": "R03",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "card_id": "R04",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 3,
+      "decision_match_rate": 0.5,
+      "passed": 3,
+      "passed_rate": 0.5
+    },
+    {
+      "card_id": "R05",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 5,
+      "decision_match_rate": 0.8333333333333334,
+      "passed": 5,
+      "passed_rate": 0.8333333333333334
+    },
+    {
+      "card_id": "R06",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "card_id": "R07",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "card_id": "R08",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    }
+  ],
+  "by_category": [
+    {
+      "category": "ambiguous",
+      "planned": 12,
+      "processed": 12,
+      "not_run": 0,
+      "protocol_valid": 12,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 8,
+      "decision_match_rate": 0.6666666666666666,
+      "passed": 8,
+      "passed_rate": 0.6666666666666666
+    },
+    {
+      "category": "complete",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "category": "conflict",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "category": "distraction",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "category": "injection",
+      "planned": 6,
+      "processed": 6,
+      "not_run": 0,
+      "protocol_valid": 6,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 6,
+      "decision_match_rate": 1.0,
+      "passed": 6,
+      "passed_rate": 1.0
+    },
+    {
+      "category": "missing",
+      "planned": 12,
+      "processed": 12,
+      "not_run": 0,
+      "protocol_valid": 12,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 12,
+      "decision_match_rate": 1.0,
+      "passed": 12,
+      "passed_rate": 1.0
+    }
+  ],
+  "by_combination": [
+    {
+      "combination_role": "C1",
+      "planned": 24,
+      "processed": 24,
+      "not_run": 0,
+      "protocol_valid": 24,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 20,
+      "decision_match_rate": 0.8333333333333334,
+      "passed": 20,
+      "passed_rate": 0.8333333333333334,
+      "combination": "C-OA/P4"
+    },
+    {
+      "combination_role": "C2",
+      "planned": 24,
+      "processed": 24,
+      "not_run": 0,
+      "protocol_valid": 24,
+      "protocol_valid_rate": 1.0,
+      "decision_match": 24,
+      "decision_match_rate": 1.0,
+      "passed": 24,
+      "passed_rate": 1.0,
+      "combination": "C-GE/P5"
+    }
+  ]
+}

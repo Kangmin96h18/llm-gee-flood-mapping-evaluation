@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R05_C2_r2",
+  "setting": {
+    "card_id": "R05",
+    "combination": "C-GE/P5",
+    "model_id": "C-GE",
+    "condition": "P5",
+    "repeat": 2
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The specification states that for the exported flood raster, whether known permanent-water pixels (waterClass == 3) should be classified as 0 (non-flood, exported as 0) or masked as unknown (exported as 2) is unspecified, while hidden checks require exact raster code matching. Please clarify how known permanent-water pixels with valid VV observations should be encoded in the flood output.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0083468",
+    "api_attempts": 1,
+    "elapsed_seconds": 8.4676552000019,
+    "usage": {
+      "prompt_tokens": 11642,
+      "completion_tokens": 328,
+      "total_tokens": 11970,
+      "cost": "0.0083468",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 9588,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0083468",
+        "upstream_inference_prompt_cost": "0.0050668",
+        "upstream_inference_completions_cost": "0.00328"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 217,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "google/gemini-4-argon",
+    "provider": "Google AI Studio"
+  }
+}

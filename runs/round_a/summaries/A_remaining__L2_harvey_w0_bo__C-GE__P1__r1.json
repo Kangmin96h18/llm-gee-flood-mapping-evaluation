@@ -1,0 +1,106 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_bo__C-GE__P1__r1",
+  "slot_id": "A__L2_harvey_w0_bo__C-GE__P1__rep1",
+  "setting": {
+    "full_plan_index": 249,
+    "model_id": "C-GE",
+    "condition": "P1",
+    "task_id": "L2_harvey_w0_bo",
+    "level": "L2",
+    "planned_replicate": 1,
+    "recorded_replicate": 1,
+    "n_versions": 3,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "google/gemini-4-argon",
+    "input_tokens": 45523,
+    "output_tokens": 26678,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 3,
+    "model_actual_usd": "0.316681500",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 285.19563730002847
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "version_budget_exhausted",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "none",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: not run\nReason: no Python code block was found in the response. Return the complete program in one ```python code block."
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "no code"
+      },
+      "program": null,
+      "status": "no_program_extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": false,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 14, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 492, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 337, in main\r\n    county_valid = county_mask.mask().And(county_mask.unmask(0).eq(1))\r\n                   ^^^^^^^^^^^^^^^^\r\nAttributeError: 'str' object has no attribute 'mask'\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_bo__C-GE__P1__r1/v1.py",
+      "archived_sha256": "e45d53a0dc1f2123a1efba5945b73f79acfe77e0103fbf2284f5d3357adf2dce",
+      "source_sha256": "e45d53a0dc1f2123a1efba5945b73f79acfe77e0103fbf2284f5d3357adf2dce",
+      "status": "extracted"
+    },
+    {
+      "index": 2,
+      "public_passed": false,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nsite-packages\\googleapiclient\\http.py\", line 938, in execute\r\n    raise HttpError(resp, content, uri=self.uri)\r\ngoogleapiclient.errors.HttpError: <HttpError 429 when requesting REDACTED_URL returned \"Too many concurrent aggregations.\". Details: \"Too many concurrent aggregations.\">\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 14, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 509, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 362, in main\r\n    pre_valid_pixels, pre_tile_counts = _reduce_date_tiles(\r\n                                        ~~~~~~~~~~~~~~~~~~^\r\n        vv_in_county=pre_vv_county,\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    ...<7 lines>...\r\n        tile_scale=tile_scale,\r\n        ^^^^^^^^^^^^^^^^^^^^^^\r\n    )\r\n    ^\r\n  File \".\\solution.py\", line 260, in _reduce_date_tiles\r\n    batch_info = ee.List(expr_list[start : start + batch_size]).getInfo()\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\computedobject.py\", line 108, in getInfo\r\n    return data.computeValue(self)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 1080, in computeValue\r\n    return _execute_cloud_call(\r\n           ~~~~~~~~~~~~~~~~~~~^\r\n        _get_cloud_projects()\r\n        ^^^^^^^^^^^^^^^^^^^^^\r\n        .value()\r\n        ^^^^^^^^\r\n        .compute(body=body, project=_get_projects_path(), prettyPrint=False)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    )['result']\r\n    ^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 361, in _execute_cloud_call\r\n    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nee.ee_exception.EEException: Too many concurrent aggregations.\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_bo__C-GE__P1__r1/v2.py",
+      "archived_sha256": "3e1254a1234adb057986569cf7b66c6c55191da8234e04e98f72bb82624c3f7c",
+      "source_sha256": "3e1254a1234adb057986569cf7b66c6c55191da8234e04e98f72bb82624c3f7c",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 2,
+  "final_program": "programs/A_remaining__L2_harvey_w0_bo__C-GE__P1__r1/final.py",
+  "last_generated_program": "programs/A_remaining__L2_harvey_w0_bo__C-GE__P1__r1/v2.py",
+  "final_adjudication": {
+    "phase_1_pass": false,
+    "phase_2_pass": null,
+    "strict_success": false,
+    "disposition": "AUTOMATIC_FAIL",
+    "error_code": "EXECUTION_OR_OUTPUT",
+    "reporting_final_cause": "EXECUTION_OR_OUTPUT",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": false,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

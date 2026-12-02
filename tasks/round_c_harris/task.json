@@ -1,0 +1,41 @@
+{
+  "task_id": "L2_harvey_w0_open",
+  "contract": "open_method",
+  "allowed_outputs": [
+    "flood"
+  ],
+  "gee_project": "YOUR_EE_PROJECT",
+  "crs": "EPSG:5070",
+  "window_transform": [
+    10,
+    0,
+    49850,
+    0,
+    -10,
+    788420
+  ],
+  "width": 4096,
+  "height": 4096,
+  "window_offsets_in_parent": {
+    "row": 0,
+    "col": 4608
+  },
+  "pre_id": "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170818T122205_20170818T122235_006994_00C525_B566",
+  "post_id": "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF",
+  "county_asset_id": "projects/YOUR_EE_PROJECT/assets/main_study_s12a_20261021/harris_county_parent_10m_sample",
+  "county_asset_band": "b1",
+  "county_asset_grid": {
+    "width": 10167,
+    "height": 7444,
+    "crs": "EPSG:5070",
+    "transform": [
+      10,
+      0,
+      3770,
+      0,
+      -10,
+      788420
+    ]
+  },
+  "county_asset_update_time": "2026-10-22T06:22:56.589942Z"
+}

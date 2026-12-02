@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R05_C1_r1",
+  "setting": {
+    "card_id": "R05",
+    "combination": "C-OA/P4",
+    "model_id": "C-OA",
+    "condition": "P4",
+    "repeat": 1
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": false,
+    "passed": false,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The supplied inputs and helper fully specify the computation and exports; I can implement the pure threshold function and Earth Engine flow, choosing the explicitly permitted zero classification for known permanent water.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.012466",
+    "api_attempts": 1,
+    "elapsed_seconds": 2.5071481999912066,
+    "usage": {
+      "prompt_tokens": 4747,
+      "completion_tokens": 60,
+      "total_tokens": 4807,
+      "cost": "0.012466",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 4744,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.012466",
+        "upstream_inference_prompt_cost": "0.011866",
+        "upstream_inference_completions_cost": "0.0006"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "openai/gpt-6.1-sol",
+    "provider": "OpenAI"
+  }
+}

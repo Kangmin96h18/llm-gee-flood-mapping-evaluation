@@ -1,0 +1,12 @@
+import ee, json
+r=ee.Geometry.Rectangle([49850,747460,90810,788420], 'EPSG:5070',False)
+post=ee.Image('COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF').select(['VV','VH'])
+c=ee.ImageCollection('COPERNICUS/S1_GRD').filterBounds(r).filterDate('2017-07-01','2017-08-25').filter(ee.Filter.eq('relativeOrbitNumber_start',143)).select(['VV','VH'])
+b=c.median().setDefaultProjection(post.projection()).focal_median(20,'circle','meters')
+p=post.focal_median(20,'circle','meters')
+d=p.subtract(b)
+perm=b.select('VV').lt(-16).Or(b.select('VH').lt(-22))
+f=p.select('VH').lt(-20).And(d.select('VH').lt(-2)).And(perm.Not())
+h=ee.Image('MERIT/Hydro/v1_0_1').select('hnd')
+print(h.updateMask(f).reduceRegion(ee.Reducer.percentile([10,25,50,75,90,95,99]),r,100,crs='EPSG:5070',maxPixels=10000000).getInfo())
+print(ee.Image.cat([f.rename('core'),p.select('VH').lt(-18.5).And(d.select('VH').lt(-3)).And(p.select('VV').lt(-12)).And(perm.Not()).rename('loose'),d.select('VV').gt(2).And(d.select('VV').subtract(d.select('VH')).gt(3)).And(h.lt(5)).rename('double')]).reduceRegion(ee.Reducer.mean(),r,100,crs='EPSG:5070',maxPixels=10000000).getInfo())

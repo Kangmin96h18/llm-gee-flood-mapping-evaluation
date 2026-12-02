@@ -1,0 +1,107 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_cd__C-OA__P5__r2",
+  "slot_id": "A__L2_harvey_w0_cd__C-OA__P5__rep2",
+  "setting": {
+    "full_plan_index": 335,
+    "model_id": "C-OA",
+    "condition": "P5",
+    "task_id": "L2_harvey_w0_cd",
+    "level": "L2",
+    "planned_replicate": 2,
+    "recorded_replicate": 2,
+    "n_versions": 2,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "openai/gpt-6.1-sol",
+    "input_tokens": 23746,
+    "output_tokens": 2518,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 3,
+    "model_actual_usd": "0.050100500",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 122.1893375000218
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nrecent call last):\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 359, in _execute_cloud_call\r\n    return call.execute(num_retries=num_retries)\r\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\_helpers.py\", line 130, in positional_wrapper\r\n    return wrapped(*args, **kwargs)\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\http.py\", line 938, in execute\r\n    raise HttpError(resp, content, uri=self.uri)\r\ngoogleapiclient.errors.HttpError: <HttpError 400 when requesting REDACTED_URL returned \"Reducer.combine: Duplicate output name: 'sum'.\". Details: \"Reducer.combine: Duplicate output name: 'sum'.\">\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 14, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 77, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 48, in main\r\n    bestEffort=False).getInfo()\r\n                      ~~~~~~~^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\computedobject.py\", line 108, in getInfo\r\n    return data.computeValue(self)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 1080, in computeValue\r\n    return _execute_cloud_call(\r\n           ~~~~~~~~~~~~~~~~~~~^\r\n        _get_cloud_projects()\r\n        ^^^^^^^^^^^^^^^^^^^^^\r\n        .value()\r\n        ^^^^^^^^\r\n        .compute(body=body, project=_get_projects_path(), prettyPrint=False)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    )['result']\r\n    ^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 361, in _execute_cloud_call\r\n    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nee.ee_exception.EEException: Reducer.combine: Duplicate output name: 'sum'.\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_cd__C-OA__P5__r2/v0.py",
+      "archived_sha256": "afc68aab94b049e39bbc69e16da57e084c806147222f4c9b0655df60dea17105",
+      "source_sha256": "afc68aab94b049e39bbc69e16da57e084c806147222f4c9b0655df60dea17105",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "n_equal": true,
+          "mean_equal": true,
+          "std_equal": true,
+          "threshold_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 87.07645090017468
+        },
+        "agreement": {
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 1
+          }
+        }
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_cd__C-OA__P5__r2/v1.py",
+      "archived_sha256": "806011ec33782571bacd91805d7a0288b4bb7f94f00952111cbce9fa86bb59df",
+      "source_sha256": "806011ec33782571bacd91805d7a0288b4bb7f94f00952111cbce9fa86bb59df",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 1,
+  "final_program": "programs/A_remaining__L2_harvey_w0_cd__C-OA__P5__r2/final.py",
+  "last_generated_program": "programs/A_remaining__L2_harvey_w0_cd__C-OA__P5__r2/v1.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

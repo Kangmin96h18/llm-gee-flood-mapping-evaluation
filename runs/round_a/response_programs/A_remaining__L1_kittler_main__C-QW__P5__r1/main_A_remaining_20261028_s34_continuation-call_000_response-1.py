@@ -1,0 +1,82 @@
+import math, json
+
+TOL = 1e-12
+
+def prefix(values):
+    out=[0.0]*(len(values)+1); s=0.0; comp=0.0
+    for i,v in enumerate(values):
+        t=s+v
+        if abs(s)>=abs(v): comp += (s-t)+v
+        else: comp += (v-t)+s
+        s=t; out[i+1]=s+comp
+    return out
+
+def kittler_fast(counts, edges):
+    B=len(counts)
+    centers=[0.5*(edges[i]+edges[i+1]) for i in range(B)]
+    total=math.fsum(counts)
+    if not total>0: return None
+    ref=math.fsum([c*x for c,x in zip(counts,centers)])/total
+    y=[x-ref for x in centers]
+    C=prefix(counts); Y1=prefix([c*v for c,v in zip(counts,y)]); Y2=prefix([c*v*v for c,v in zip(counts,y)])
+    PP=[0]*(B+1)
+    for i,c in enumerate(counts): PP[i+1]=PP[i]+(1 if c>0 else 0)
+    cand=[]
+    for s in range(B-1):
+        if PP[s+1]<2 or PP[B]-PP[s+1]<2: continue
+        n0=C[s+1]; n1=C[B]-C[s+1]
+        P0=n0/total; P1=n1/total
+        m0=Y1[s+1]/n0; m1=(Y1[B]-Y1[s+1])/n1
+        v0=Y2[s+1]/n0-m0*m0; v1=(Y2[B]-Y2[s+1])/n1-m1*m1
+        if not v0>0 or not v1>0: continue
+        J=1+2*(P0*math.log(math.sqrt(v0))+P1*math.log(math.sqrt(v1)))-2*(P0*math.log(P0)+P1*math.log(P1))
+        cand.append((s,J))
+    if not cand: return None
+    jmin=min(j for _,j in cand)
+    for s,j in cand:
+        if j<=jmin+TOL: return (s,j,edges[s+1])
+    return None
+
+def kittler_brute(counts, edges):
+    B=len(counts)
+    centers=[(edges[i]+edges[i+1])/2.0 for i in range(B)]
+    total=sum(counts)
+    if total<=0: return None
+    cand=[]
+    for s in range(B-1):
+        c0=counts[:s+1]; x0=centers[:s+1]; c1=counts[s+1:]; x1=centers[s+1:]
+        if sum(1 for c in c0 if c>0)<2: continue
+        if sum(1 for c in c1 if c>0)<2: continue
+        n0=sum(c0); n1=sum(c1)
+        if n0<=0 or n1<=0: continue
+        P0=n0/total; P1=n1/total
+        mu0=sum(c*x for c,x in zip(c0,x0))/n0
+        mu1=sum(c*x for c,x in zip(c1,x1))/n1
+        v0=sum(c*(x-mu0)**2 for c,x in zip(c0,x0))/n0
+        v1=sum(c*(x-mu1)**2 for c,x in zip(c1,x1))/n1
+        if v0<=0 or v1<=0: continue
+        J=1+2*(P0*math.log(math.sqrt(v0))+P1*math.log(math.sqrt(v1)))-2*(P0*math.log(P0)+P1*math.log(P1))
+        cand.append((s,J))
+    if not cand: return None
+    jmin=min(j for _,j in cand)
+    for s,j in cand:
+        if j<=jmin+TOL: return (s,j,edges[s+1])
+    return None
+
+cases = [
+ ([1,2,3,4],[0,1,2,3,4]),
+ ([0,0,0],[0,1,2,3]),
+ ([1,1,1,1,1],[0,1,2,3,4,5]),
+ ([5,5,0,0,1,1],[0,1,2,3,4,5,6]),
+ ([1,0,9],[-40,-30,-20,10]),
+ ([0.5,0,2.25,7.0,3.0,0,1.5],[10,10.5,11,11.5,12,12.5,13,13.5]),
+ ([3,0,0,0,4],[0,2,4,6,8,10]),
+ ([1,1],[0,1,2]),
+ ([2,2,2,2,2,2,2],[0,1,2,3,4,5,6,7]),
+]
+res=[]
+for c,e in cases:
+    a=kittler_fast(c,e); b=kittler_brute(c,e)
+    same = (a is None and b is None) or (a is not None and b is not None and a[0]==b[0] and abs(a[1]-b[1])<1e-12)
+    res.append((c,e,a,b,same))
+print(json.dumps([[r[0],r[1],r[2],r[3],r[4]] for r in res]))

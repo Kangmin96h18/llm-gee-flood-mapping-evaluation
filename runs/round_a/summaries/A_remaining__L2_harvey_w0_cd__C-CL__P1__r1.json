@@ -1,0 +1,107 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_cd__C-CL__P1__r1",
+  "slot_id": "A__L2_harvey_w0_cd__C-CL__P1__rep1",
+  "setting": {
+    "full_plan_index": 302,
+    "model_id": "C-CL",
+    "condition": "P1",
+    "task_id": "L2_harvey_w0_cd",
+    "level": "L2",
+    "planned_replicate": 1,
+    "recorded_replicate": 1,
+    "n_versions": 2,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "input_tokens": 10700,
+    "output_tokens": 4470,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 2,
+    "model_actual_usd": "0.066100000",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 144.24678680009674
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nng-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\_helpers.py\", line 130, in positional_wrapper\r\n    return wrapped(*args, **kwargs)\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\http.py\", line 938, in execute\r\n    raise HttpError(resp, content, uri=self.uri)\r\ngoogleapiclient.errors.HttpError: <HttpError 400 when requesting REDACTED_URL returned \"Reducer.combine: Can't combine Reducer.forEach(Reducer.count) (unweighted inputs) with Reducer.forEach(Reducer.sum) (weighted inputs).\". Details: \"Reducer.combine: Can't combine Reducer.forEach(Reducer.count) (unweighted inputs) with Reducer.forEach(Reducer.sum) (weighted inputs).\">\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 14, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 75, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 45, in main\r\n    bestEffort=False).getInfo()\r\n                      ~~~~~~~^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\computedobject.py\", line 108, in getInfo\r\n    return data.computeValue(self)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 1080, in computeValue\r\n    return _execute_cloud_call(\r\n           ~~~~~~~~~~~~~~~~~~~^\r\n        _get_cloud_projects()\r\n        ^^^^^^^^^^^^^^^^^^^^^\r\n        .value()\r\n        ^^^^^^^^\r\n        .compute(body=body, project=_get_projects_path(), prettyPrint=False)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    )['result']\r\n    ^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 361, in _execute_cloud_call\r\n    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nee.ee_exception.EEException: Reducer.combine: Can't combine Reducer.forEach(Reducer.count) (unweighted inputs) with Reducer.forEach(Reducer.sum) (weighted inputs).\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_cd__C-CL__P1__r1/v0.py",
+      "archived_sha256": "7f946c6476691400cf16695369c95f2f5fa3da2e4b4d95aa815cca0ca0fe2334",
+      "source_sha256": "7f946c6476691400cf16695369c95f2f5fa3da2e4b4d95aa815cca0ca0fe2334",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": true,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "n_equal": true,
+          "mean_equal": true,
+          "std_equal": true,
+          "threshold_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 109.03636129992083
+        },
+        "agreement": {
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 1
+          }
+        }
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_cd__C-CL__P1__r1/v1.py",
+      "archived_sha256": "bef6b843f3cb2e1b0e0e38564e3e0ce2bcbb52c721b6b2921638d1d5623ed127",
+      "source_sha256": "bef6b843f3cb2e1b0e0e38564e3e0ce2bcbb52c721b6b2921638d1d5623ed127",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 1,
+  "final_program": "programs/A_remaining__L2_harvey_w0_cd__C-CL__P1__r1/final.py",
+  "last_generated_program": "programs/A_remaining__L2_harvey_w0_cd__C-CL__P1__r1/v1.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

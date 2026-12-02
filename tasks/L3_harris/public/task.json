@@ -1,0 +1,39 @@
+{
+  "task_id": "L3_harris_global_kittler",
+  "gee_project": "YOUR_EE_PROJECT",
+  "crs": "EPSG:5070",
+  "window_transform": [
+    10,
+    0,
+    49850,
+    0,
+    -10,
+    788420
+  ],
+  "width": 4096,
+  "height": 4096,
+  "window_offsets_in_parent": {
+    "row": 0,
+    "col": 4608
+  },
+  "pre_id": "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170818T122205_20170818T122235_006994_00C525_B566",
+  "post_id": "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF",
+  "county_geometry_file": "county_geometry_5070.json",
+  "histogram": {
+    "min": -40,
+    "max": 10,
+    "bins": 256
+  },
+  "max_pixels": 100000000,
+  "tile_scale": 4,
+  "threshold_range": [
+    -30,
+    -5
+  ],
+  "jrc": {
+    "collection": "JRC/GSW1_4/YearlyHistory",
+    "year": 2016,
+    "band": "waterClass",
+    "valid_obs": "JRC/GSW1_4/Metadata band valid_obs"
+  }
+}

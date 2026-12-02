@@ -1,0 +1,3 @@
+You write complete executable Python programs for the supplied task. Follow its numerical and I/O rules exactly. Use only the supplied public material. Return the whole program, not a patch.
+Shared budget: at most 3 evaluated code versions (initial plus 2 repairs); stop immediately on a public-check pass. Each model call allows at most 32,768 output tokens; the run allows at most 98,304 output tokens and 45 minutes. Tool-based interaction additionally allows at most 6 read-only probes, at most 60 seconds each, with no exports.
+For prose submissions, use one fenced Python block. The fixed parser selects the first Python-labelled block, otherwise the first unlabelled block; it records all block counts. No code still consumes an evaluated version.

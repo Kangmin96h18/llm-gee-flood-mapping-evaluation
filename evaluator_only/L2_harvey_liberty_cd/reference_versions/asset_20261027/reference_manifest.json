@@ -1,0 +1,85 @@
+{
+  "task_id": "L2_harvey_liberty_cd",
+  "created_utc": "2026-10-27T11:42:21.821370+00:00",
+  "review_status": "pending LONGRUN review",
+  "county_mask_status": "asset_verified",
+  "identity": "personal GEE account, deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "310f6b2ee40ab14cb54afd75068d1e25bb3a424d2657a17e0dc1d478fc407bce",
+    "result.json": "8b7f0756dc73eb7acc885ac566e8847acff515116a1f2b2dc11f7c8d1c317343"
+  },
+  "triple_check": {
+    "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\triple_verification.json",
+    "sha256": "37345c43d85ba8bb42378f6d7ccd903155b265923e4d8b6786c89bba7eed7863",
+    "location": "$"
+  },
+  "local_check": {
+    "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\local_verification\\comparison.json",
+    "sha256": "3b4f8ffe199f2b23042540e3b350df318008d974ab1d062cbb11552835003c12"
+  },
+  "input_domains": {
+    "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\input_domains.npz",
+    "sha256": "6804e3e7d3e32063cc5b64ee45509acb2675e4385b740d5dfdadd3b93ffe6969",
+    "location": "$"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\harvey_liberty\\pre_VV_float64.tif",
+        "sha256": "8f2bf49db852024a2e713cfc2be90ae373b1510a1e603ff0a325aa9417615ef5",
+        "location": "$"
+      },
+      "post": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\harvey_liberty\\post_VV_float64.tif",
+        "sha256": "f2089a3f292f6dabca4938551af23e37088859b25e30c9910fa7eb41088b36d0",
+        "location": "$"
+      }
+    },
+    "input_domains": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\input_domains.npz",
+    "counts": {
+      "C": 10694951,
+      "pre": 10691525,
+      "post": 10693893,
+      "both": 10691525,
+      "jrc_known": 10694912,
+      "permanent": 72531
+    }
+  },
+  "GEE_runs": {
+    "primary1": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\reference_runs\\run_19",
+    "primary2": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\reference_runs\\run_20",
+    "alternative": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\reference_runs\\run_21"
+  },
+  "asset_verification": {
+    "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_17\\harvey_liberty\\verification.json",
+    "sha256": "1e72e19324e1c2ff093cadae71d66a0f4cd3647a8877582b4182d5f8c3e16bbf",
+    "location": "$"
+  },
+  "source_code": {
+    "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\reference_solution.py",
+    "sha256": "070081ac9b364d6fcebdaa65b3c39a74c4950508a8d9549aa8b83e50c7aea161",
+    "location": "$"
+  },
+  "alternative_code": {
+    "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\alternative_solution.py",
+    "sha256": "3c26e0f98ad86755cacf2133e3c9304e6b78dde30e3559237024b93bb6554e91",
+    "location": "$"
+  },
+  "GEE_run_records": {
+    "19": {
+      "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\reference_runs\\run_19\\verification.json",
+      "sha256": "880627311c442019377b326ae308883e3dd4c34a1f4480a63cba04bf9b2bcd16",
+      "location": "$"
+    },
+    "20": {
+      "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\reference_runs\\run_20\\verification.json",
+      "sha256": "910cc3da4bdb3a3fd96f552d3b9be38134393ce3ffaa523f537c6303a2e156c4",
+      "location": "$"
+    },
+    "21": {
+      "path": "evaluator_only\\L2_harvey_liberty_cd\\reference_versions\\asset_20261027\\reference_runs\\run_21\\verification.json",
+      "sha256": "05df80b9bd084fcf1be804fda713ea7df368037331e875ca7fa68613f04ec1a7",
+      "location": "$"
+    }
+  }
+}

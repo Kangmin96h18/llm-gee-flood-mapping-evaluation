@@ -1,0 +1,47 @@
+Harris W0：仅 Sentinel-1 的 KI、BO、CD 三种优化算法
+
+本版全部重新计算，不使用 JRC，也不使用其他外部水体产品。
+影像输入仅为指定的 2017-08-18 灾前和 2017-08-30 约 12:22 UTC 灾后 Sentinel-1 VV；空间范围由 Harris W0 县界限定。
+EPSG:5070，10 m，4096×4096；仿射参数 [10,0,49850,0,-10,788420]。
+范围 x=49850–90810 m，y=747460–788420 m；县内 1312.9423 平方千米。
+
+三个算法都先做 Refined Lee 去斑。
+KI：四叉树从 20 km 分到最小 1.25 km，对合格分块求 KI 阈值，再对成功阈值做普通算术平均。灾前、灾后分别计算。
+BO：从 512×512 像元开始检查，不合格则分成 256×256、128×128。合并合格且不重叠区域的直方图，求 Otsu 阈值。灾前、灾后分别计算。
+KI、BO 的洪水均为：灾后判为水，灾前未判为水。
+CD：先筛选灾后减灾前低于均值减 1.5 倍总体标准差、并且确实变暗的像元，保存为 candidate 候选区。
+CD 最终 confirmed 图再要求：灾后 BO 判为水，灾前 BO 未判为水。candidate 是变化候选图，不是最终洪水图。
+灾前已有水体均通过本次灾前 Sentinel-1 识别结果排除，不使用外部永久水体或水体有效性掩膜。
+
+每个算法都保留清理前版本，并另外删除八邻域中不足 8 个像元的小碎块，保存 clean 版本。
+三个算法共十二幅 TIFF、六个 CSV，全部在同一个 results 文件夹。文件名前缀为 Harris_W0_S1Only。
+KI、BO 各四幅：pre_water、post_water、flood_raw、flood_clean。
+CD 四幅：cd_candidate_raw、cd_candidate_clean、cd_confirmed_raw、cd_confirmed_clean。
+优先查看 KI_flood_clean、BO_flood_clean、CD_cd_confirmed_clean。
+
+每个算法都有 report.csv 和 tiles.csv。
+report 包含阈值、各输出像元数和面积，report_json 保留数据来源与完整算法摘要。
+tiles 包含全部检查过的分块，保留入选、继续分裂和被拒绝的记录。
+KI 中 selected=1 表示质量合格；只有 threshold_status=OK 的阈值参与普通平均。
+CD 的 tiles 分为 pre_exclusion（灾前水体排除）和 post_confirmation（灾后水体确认）。
+
+像元编码：0=有效非目标，1=目标，2=县内缺测或缺少有效阈值，255=县外 NoData。
+每个值为 1 的像元面积为 100 平方米。现在的未知像元只由两景雷达有效性或算法阈值缺失决定。
+计算一致性检查不等于使用实测标签进行的分类精度评估。
+
+县界沿用已核验的原 Harris W0 任务资产：
+projects/YOUR_EE_PROJECT/assets/main_study_s12a_20261021/harris_county_parent_10m_sample，波段 b1。
+用户原填 s24_20261027_harvey_w0_county_10m 路径不可用；使用上述父资产在指定网格内裁切，与本地 W0 县界 16777216 个像元全部一致。
+
+运行全部：python run_harris.py
+单独运行：python Harris_W0_KI.py / python Harris_W0_BO.py / python Harris_W0_CD.py
+安装依赖：python -m pip install -r requirements.txt
+首次登录：earthengine authenticate
+降低并发：python run_harris.py --workers 1
+仅重新导出 CSV：python export_csv.py
+请整包解压，保留共享模块和 validation/verified_w0_county.npz。
+
+GEE 完成去斑、分类和小斑块清理；Python 根据 GEE 返回的双精度像元计算阈值，拼接 TIFF 并核对结果。
+source_audit.py 会检查 GEE 输入和输出计算图，必须恰好只读取两个指定 S1 场景和县界资产，出现其他外部数据源就报错。
+输入和输出来源审计结果见 validation/source_audit_*.json。所有分类结果都在本版独立目录中重新计算与下载。
+Refined Lee 来源许可见 THIRD_PARTY_NOTICES.txt。

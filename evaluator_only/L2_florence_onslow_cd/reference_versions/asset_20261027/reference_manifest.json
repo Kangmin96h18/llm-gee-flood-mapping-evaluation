@@ -1,0 +1,85 @@
+{
+  "task_id": "L2_florence_onslow_cd",
+  "created_utc": "2026-10-27T11:42:24.768474+00:00",
+  "review_status": "pending LONGRUN review",
+  "county_mask_status": "asset_verified",
+  "identity": "personal GEE account, deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "36e3bbac4d99f0bd1a3eccd7f0387da4e6cc3c0ee13257b1b8a84ac5c806d4a5",
+    "result.json": "282d747df99504705a14b97608396bbf08ba9a9eb2f75d75af88a1a62ffcadbf"
+  },
+  "triple_check": {
+    "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\triple_verification.json",
+    "sha256": "d64e20acfa2bb7fcdfffd1dd53ed73dcda95b40b2315f5be2624f3c651b9da40",
+    "location": "$"
+  },
+  "local_check": {
+    "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\local_verification\\comparison.json",
+    "sha256": "e23037024234004fe8dbf1b6157e57eccd29d6adf0337b0774b210c4711f79e5"
+  },
+  "input_domains": {
+    "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\input_domains.npz",
+    "sha256": "40824ab8578f8d32294902aba7bbf302aa80d987786420a0092909e1a1953737",
+    "location": "$"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\florence_onslow\\pre_VV_float64.tif",
+        "sha256": "e49314f010290e1b9e9ecf1080e954387a350ba57acca2ffdb6d60991668a37a",
+        "location": "$"
+      },
+      "post": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\florence_onslow\\post_VV_float64.tif",
+        "sha256": "06db18f6c7a405c1e520b14cf4f0e1d52b60bd70c571d119613c165f024ae5be",
+        "location": "$"
+      }
+    },
+    "input_domains": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\input_domains.npz",
+    "counts": {
+      "C": 10682674,
+      "pre": 10682674,
+      "post": 10682674,
+      "both": 10682674,
+      "jrc_known": 10682657,
+      "permanent": 608145
+    }
+  },
+  "GEE_runs": {
+    "primary1": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\reference_runs\\run_19",
+    "primary2": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\reference_runs\\run_20",
+    "alternative": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\reference_runs\\run_21"
+  },
+  "asset_verification": {
+    "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_17\\florence_onslow\\verification.json",
+    "sha256": "30582464f32c18bf1213fac45f6e39f6fd063fb4d6863368dda96092814f48c4",
+    "location": "$"
+  },
+  "source_code": {
+    "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\reference_solution.py",
+    "sha256": "070081ac9b364d6fcebdaa65b3c39a74c4950508a8d9549aa8b83e50c7aea161",
+    "location": "$"
+  },
+  "alternative_code": {
+    "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\alternative_solution.py",
+    "sha256": "3c26e0f98ad86755cacf2133e3c9304e6b78dde30e3559237024b93bb6554e91",
+    "location": "$"
+  },
+  "GEE_run_records": {
+    "19": {
+      "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\reference_runs\\run_19\\verification.json",
+      "sha256": "bceddacd1f0ac856269d253730848163271babe2773715d5b3a2b7055cc3b26c",
+      "location": "$"
+    },
+    "20": {
+      "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\reference_runs\\run_20\\verification.json",
+      "sha256": "5ede78f52cfe2aa220f5d27d68eb16af76e776a88053cf566e1aa9bdb4afa713",
+      "location": "$"
+    },
+    "21": {
+      "path": "evaluator_only\\L2_florence_onslow_cd\\reference_versions\\asset_20261027\\reference_runs\\run_21\\verification.json",
+      "sha256": "f24c15d59626c8ec2816a8e372a8440025fcc71d4a78db83c635cf747ea70df0",
+      "location": "$"
+    }
+  }
+}

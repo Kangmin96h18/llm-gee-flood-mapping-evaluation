@@ -1,0 +1,104 @@
+{
+  "run_id": "B__L2_harvey_galveston_bo__C-CL__P6__r1",
+  "slot_id": "B__L2_harvey_galveston_bo__C-CL__P6__r1",
+  "setting": {
+    "sequence_number": 171,
+    "model_id": "C-CL",
+    "model": "anthropic/claude-sonnet-5.5",
+    "condition": "P6",
+    "task_id": "L2_harvey_galveston_bo",
+    "level": "L2",
+    "planned_replicate": 1,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "input_tokens": 27157,
+    "output_tokens": 4570,
+    "api_calls": 1,
+    "model_actual_usd": "0.1000140",
+    "actual_openrouter_cost_usd": "0.100014",
+    "actual_cost_complete": true,
+    "known_actual_subtotal_usd": "0.100014",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 63.349722799961455
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": false,
+        "checks": {
+          "status_equal": false,
+          "pre_status_equal": false,
+          "pre_split_index_equal": false,
+          "pre_tile_valid_pixels_equal": false,
+          "pre_selected_tiles_equal": false,
+          "pre_pooled_histogram_counts_equal": false,
+          "pre_threshold_equal": false,
+          "pre_criterion_equal": false,
+          "pre_tile_bmax_equal": false,
+          "post_status_equal": false,
+          "post_split_index_equal": false,
+          "post_tile_valid_pixels_equal": false,
+          "post_selected_tiles_equal": false,
+          "post_pooled_histogram_counts_equal": false,
+          "post_threshold_equal": false,
+          "post_criterion_equal": false,
+          "post_tile_bmax_equal": false,
+          "pre_water_raster_equal": false,
+          "post_water_raster_equal": false,
+          "flood_raster_equal": false,
+          "b6_passed": false
+        },
+        "data_flow": {
+          "passed": false
+        },
+        "agreement": {
+          "pre_water": {
+            "mismatch_pixels": 10639896,
+            "boundary_excluded_pixels": 0
+          },
+          "post_water": {
+            "mismatch_pixels": 10639896,
+            "boundary_excluded_pixels": 0
+          },
+          "flood": {
+            "mismatch_pixels": 10639890,
+            "boundary_excluded_pixels": 0
+          }
+        }
+      },
+      "program": "programs/B__L2_harvey_galveston_bo__C-CL__P6__r1/v0.py",
+      "archived_sha256": "7e778e5fe194d591b2fb460f97ddc67ada064bb94b46e55b53f347f3a14ee5d6",
+      "source_sha256": "7e778e5fe194d591b2fb460f97ddc67ada064bb94b46e55b53f347f3a14ee5d6",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/B__L2_harvey_galveston_bo__C-CL__P6__r1/final.py",
+  "last_generated_program": "programs/B__L2_harvey_galveston_bo__C-CL__P6__r1/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": false,
+    "phase_2_pass": null,
+    "strict_success": false,
+    "disposition": "AUTOMATIC_FAIL",
+    "error_code": "NUMERICAL_OR_RASTER_MISMATCH",
+    "user_confirmed": null
+  }
+}

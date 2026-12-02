@@ -1,0 +1,6 @@
+{
+  "condition": "P2",
+  "mode": "fixed",
+  "examples": 1,
+  "instruction": "Generate a full program. If a public check fails, use the returned public feedback to repair it."
+}

@@ -1,0 +1,1 @@
+{"threshold": -18.0, "tiles": [{"tile_index": 0, "valid_pixels": 4, "water_pixels": 2, "water_fraction": 0.5}, {"tile_index": 1, "valid_pixels": 3, "water_pixels": 1, "water_fraction": 0.3333333333333333}, {"tile_index": 2, "valid_pixels": 0, "water_pixels": 0, "water_fraction": null}, {"tile_index": 3, "valid_pixels": 4, "water_pixels": 2, "water_fraction": 0.5}]}

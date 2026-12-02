@@ -1,0 +1,102 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_cd__C-QW__P1__r2",
+  "slot_id": "A__L2_harvey_w0_cd__C-QW__P1__rep2",
+  "setting": {
+    "full_plan_index": 343,
+    "model_id": "C-QW",
+    "condition": "P1",
+    "task_id": "L2_harvey_w0_cd",
+    "level": "L2",
+    "planned_replicate": 2,
+    "recorded_replicate": 2,
+    "n_versions": 3,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "qwen/qwen3.8-max-prime",
+    "input_tokens": 7899,
+    "output_tokens": 98304,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 3,
+    "model_actual_usd": "1.189740000",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 1188.7579410999315
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "version_budget_exhausted",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "none",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: not run\nReason: no Python code block was found in the response. Return the complete program in one ```python code block."
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "no code"
+      },
+      "program": null,
+      "status": "no_program_extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": false,
+      "extraction": {
+        "rule": "none",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: not run\nReason: no Python code block was found in the response. Return the complete program in one ```python code block."
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "no code"
+      },
+      "program": null,
+      "status": "no_program_extracted"
+    },
+    {
+      "index": 2,
+      "public_passed": false,
+      "extraction": {
+        "rule": "none",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: not run\nReason: no Python code block was found in the response. Return the complete program in one ```python code block."
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "no code"
+      },
+      "program": null,
+      "status": "no_program_extracted"
+    }
+  ],
+  "final_version": 2,
+  "final_program": null,
+  "last_generated_program": null,
+  "final_adjudication": {
+    "phase_1_pass": false,
+    "phase_2_pass": null,
+    "strict_success": false,
+    "disposition": "AUTOMATIC_FAIL",
+    "error_code": "NO_CODE",
+    "reporting_final_cause": "NO_CODE",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": false,
+    "b34_changed": false,
+    "historical_truncation": true
+  }
+}

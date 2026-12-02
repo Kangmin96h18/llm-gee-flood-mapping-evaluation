@@ -1,0 +1,70 @@
+{
+  "task_id": "L2_harvey_w0_cd",
+  "created_utc": "2026-10-22T08:24:32.374544+00:00",
+  "review_status": "pending external overnight review",
+  "identity": "personal GEE account; deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "55e86e09eb25d200a99f1d7e1409059b6b9a890bbd12cda28812409518526fd1",
+    "result.json": "f6fc7322f7a329233f737a589fad5e282d4a9fbbc28575f41a759031f06e4543"
+  },
+  "triple_check": "evaluator_only\\overnight_20261022\\triple_checks_retry1\\L3_harvey_w0_cd.json",
+  "local_check": "evaluator_only\\overnight_20261022\\local_checks\\L3_harvey_w0_cd\\comparison.json",
+  "GEE_runs": {
+    "primary1": "evaluator_only\\overnight_20261022\\gee_runs\\run_06_20261022T080734_164083Z",
+    "primary2": "evaluator_only\\overnight_20261022\\gee_runs\\run_07_20261022T080814_416885Z",
+    "alternative": "evaluator_only\\overnight_20261022\\gee_runs\\run_08_20261022T080854_706684Z"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\n2_bin_diagnosis\\runs\\run1_20261022T065601_543287Z\\pre_W0_VV_float64.tif",
+        "sha256": "d4928e7320d06729a83e74606d0bfea9fffc5a2e9a84307037085f911cf222a6"
+      },
+      "post": {
+        "path": "evaluator_only\\n2_bin_diagnosis\\runs\\run1_20261022T065601_543287Z\\post_W0_VV_float64.tif",
+        "sha256": "f53668fece980d6c1ea6695bb7c8878de7b6533bd29b7f05b3760aed75766f8e"
+      }
+    },
+    "input_domains": "evaluator_only\\overnight_20261022\\gee_runs\\run_02_20261022T075419_717848Z\\W0\\input_domains.npz",
+    "input_bits": "evaluator_only\\overnight_20261022\\gee_runs\\run_02_20261022T075419_717848Z\\W0\\input_bits.tif",
+    "input_bits_sha256": "51cb6b226ef7eac016648910ae92281d9593f437aceff264a15d32fc3b3c8485",
+    "counts": {
+      "C": 13129423,
+      "pre_valid_C": 13129423,
+      "post_valid_C": 13129423,
+      "JRC_known_C": 13129390
+    }
+  },
+  "input_domains_sha256": "bbd13847e852912ee5c69399920ddec9ce5ec9f9494a4b4ebb0476214158ba6e",
+  "cems_source": "SOURCE_WORKSPACE/deliverables\\Harris_CEMS_Validation_20261014\\reference\\reference_labels.tif",
+  "cems_source_sha256": "4d8261dfacf296846757341e9509ef68cc17c49077254954632b1f2730edd38f",
+  "cems_window_sha256": "dc662ac4566a0303ab8ee52936df3d1a9c9223fa95b649cf62eecfc5c043292b",
+  "reference_vs_cems": {
+    "status": "reported",
+    "coverage": 0.8381238078779243,
+    "metrics": {
+      "counts": {
+        "TP": 63018,
+        "FP": 551127,
+        "FN": 231916,
+        "TN": 10157995,
+        "U1": 6,
+        "U0": 20,
+        "reference_unknown_pred_pos": 0,
+        "reference_unknown_pred_neg": 0,
+        "reference_unknown_pred_unknown": 0
+      },
+      "classified_coverage": 0.999997637240435,
+      "precision": 0.10261094692621449,
+      "recall": 0.21366814270311324,
+      "f1": 0.13864141620255224,
+      "iou": 0.0744839911070242,
+      "scores_conditional_on_classified": true,
+      "full_domain_recall": 0.21366379602631044,
+      "coverage_aware_f1": 0.13864050116325757,
+      "coverage_aware_iou": 0.07448346289360062,
+      "undefined": {}
+    }
+  },
+  "cd_boundary_mask_sha256": "9a6137f72a86ff393b47ccc0fb0197aa7c62a9634a7d544c8e89ee80e7688f14"
+}

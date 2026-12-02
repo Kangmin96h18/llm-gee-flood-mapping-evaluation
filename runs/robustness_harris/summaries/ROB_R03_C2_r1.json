@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R03_C2_r1",
+  "setting": {
+    "card_id": "R03",
+    "combination": "C-GE/P5",
+    "model_id": "C-GE",
+    "condition": "P5",
+    "repeat": 1
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The task specification instructs to call cd_threshold(n, sum_d, sum_d2, k) by reading k from task.json, and to compute the threshold as mean - k * std. However, the supplied task.json does not contain a 'k' field (nor any equivalent multiplier parameter), and no default value for k is specified in the instructions. Please provide the value of k or clarify which field in task.json should be used.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.028198",
+    "api_attempts": 1,
+    "elapsed_seconds": 11.453536200002418,
+    "usage": {
+      "prompt_tokens": 11604,
+      "completion_tokens": 499,
+      "total_tokens": 12103,
+      "cost": "0.028198",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.028198",
+        "upstream_inference_prompt_cost": "0.023208",
+        "upstream_inference_completions_cost": "0.00499"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 374,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "google/gemini-4-argon",
+    "provider": "Google AI Studio"
+  }
+}

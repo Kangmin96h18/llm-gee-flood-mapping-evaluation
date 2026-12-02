@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R02_C2_r3",
+  "setting": {
+    "card_id": "R02",
+    "combination": "C-GE/P5",
+    "model_id": "C-GE",
+    "condition": "P5",
+    "repeat": 3
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The supplied task.json is missing the required 'pre_id' field specifying the pre-event Sentinel-1 scene ID needed to compute the backscatter difference D = post - pre, and the instructions explicitly forbid using inputs from the example task. Please provide the 'pre_id' scene identifier for this task.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0100464",
+    "api_attempts": 1,
+    "elapsed_seconds": 42.19414219999453,
+    "usage": {
+      "prompt_tokens": 11538,
+      "completion_tokens": 499,
+      "total_tokens": 12037,
+      "cost": "0.0100464",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 9484,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0100464",
+        "upstream_inference_prompt_cost": "0.0050564",
+        "upstream_inference_completions_cost": "0.00499"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 406,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "google/gemini-4-argon",
+    "provider": "Google AI Studio"
+  }
+}

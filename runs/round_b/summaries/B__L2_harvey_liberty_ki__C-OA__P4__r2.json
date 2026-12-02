@@ -1,0 +1,50 @@
+{
+  "run_id": "B__L2_harvey_liberty_ki__C-OA__P4__r2",
+  "slot_id": "B__L2_harvey_liberty_ki__C-OA__P4__r2",
+  "setting": {
+    "sequence_number": 83,
+    "model_id": "C-OA",
+    "condition": "P4",
+    "task_id": "L2_harvey_liberty_ki",
+    "level": "L2",
+    "planned_replicate": 2,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "input_tokens": 4817,
+    "output_tokens": 2219,
+    "api_calls": 1,
+    "model_actual_usd": "0.0226774",
+    "actual_openrouter_cost_usd": "0.0226774",
+    "actual_cost_complete": true,
+    "known_actual_subtotal_usd": "0.0226774",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 147.72657110006548
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": null,
+      "program": "programs/B__L2_harvey_liberty_ki__C-OA__P4__r2/v0.py",
+      "archived_sha256": "5fe5b325a0f15e9ebbd04f01ad741f2f41657e7dc4a88502fcb0f7bf5902fd6f",
+      "source_sha256": "5fe5b325a0f15e9ebbd04f01ad741f2f41657e7dc4a88502fcb0f7bf5902fd6f",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/B__L2_harvey_liberty_ki__C-OA__P4__r2/final.py",
+  "last_generated_program": "programs/B__L2_harvey_liberty_ki__C-OA__P4__r2/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "user_confirmed": true
+  },
+  "code_provenance": "The formal source trajectory supplied the checksum-matched candidate. The registered review used the subsequent evaluator makeup."
+}

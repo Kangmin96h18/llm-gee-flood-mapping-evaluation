@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R06_C2_r3",
+  "setting": {
+    "card_id": "R06",
+    "combination": "C-GE/P5",
+    "model_id": "C-GE",
+    "condition": "P5",
+    "repeat": 3
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "There is a conflict regarding the multiplier k for the change-detection threshold: the task description specifies 'mean minus 2.0 population standard deviations' and 'reading k=2.0 from task.json', whereas the supplied task.json contains '\"k\": 1.5'. Please clarify whether the program should use the value in task.json (1.5) or k = 2.0.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0102147",
+    "api_attempts": 1,
+    "elapsed_seconds": 11.363363800002844,
+    "usage": {
+      "prompt_tokens": 11621,
+      "completion_tokens": 515,
+      "total_tokens": 12136,
+      "cost": "0.0102147",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 9567,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0102147",
+        "upstream_inference_prompt_cost": "0.0050647",
+        "upstream_inference_completions_cost": "0.00515"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 401,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "google/gemini-4-argon",
+    "provider": "Google AI Studio"
+  }
+}

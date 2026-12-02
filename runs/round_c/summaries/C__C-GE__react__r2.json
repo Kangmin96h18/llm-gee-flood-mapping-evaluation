@@ -1,0 +1,124 @@
+{
+  "run_id": "C__C-GE__react__r2",
+  "slot_id": "C__C-GE__react__r2",
+  "setting": {
+    "model_id": "C-GE",
+    "model": "google/gemini-4-argon",
+    "condition": "react",
+    "planned_replicate": 2,
+    "n_versions": 2,
+    "n_probes": 6
+  },
+  "run_metrics": {
+    "model": "google/gemini-4-argon",
+    "input_tokens": 142628,
+    "output_tokens": 21518,
+    "api_calls": 9,
+    "model_actual_usd": "0.2930662",
+    "actual_openrouter_cost_usd": "0.2930662",
+    "actual_cost_complete": true,
+    "known_actual_subtotal_usd": "0.2930662",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 408.9772175999824
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 16, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 15, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 175, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 145, in main\r\n    receipt = runner_io_open.save_raster(flood_img, \"flood\")\r\n  File \".\\runner_io_open.py\", line 135, in save_raster\r\n    payload = _download(encoded, task)\r\n  File \".\\runner_io_open.py\", line 99, in _download\r\n    with urllib.request.urlopen(url, timeout=timeout) as response:\r\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\_s30_runtime_net.py\", line 35, in urlopen\r\n    try:return urllib_original(url,*a,**kw)\r\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\r\n  File \".\\_offline_network_guard.py\", line 24, in guarded_urlopen\r\n    def guarded_urlopen(value,*a,**kw):url(value,'urllib');return original_urlopen(value,*a,**kw)\r\n                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 189, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 495, in open\r\n    response = meth(req, response)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 604, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 533, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 466, in _call_chain\r\n    result = func(*args)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 613, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 400: Bad Request\r\n"
+      },
+      "program": "programs/C__C-GE__react__r2/v0.py",
+      "archived_sha256": "4463bdf536d92b1dd504d4eed6c7b2c0516c6161184d7b84dc46f3c8ea211bb6",
+      "source_sha256": "4463bdf536d92b1dd504d4eed6c7b2c0516c6161184d7b84dc46f3c8ea211bb6",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "program": "programs/C__C-GE__react__r2/v1.py",
+      "archived_sha256": "ac89a997b45de1988703c3418c4d7eabc9927e40cf656f2ef7d21543b8513360",
+      "source_sha256": "ac89a997b45de1988703c3418c4d7eabc9927e40cf656f2ef7d21543b8513360",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 1,
+  "final_program": "programs/C__C-GE__react__r2/final.py",
+  "last_generated_program": "programs/C__C-GE__react__r2/v1.py",
+  "delivery_and_scoring": {
+    "delivered": true,
+    "violation": false,
+    "method": "change_detection",
+    "unfiltered": {
+      "primary": {
+        "TP": 132237,
+        "FP": 221338,
+        "FN": 162703,
+        "TN": 10601066,
+        "precision": 0.373999858587287,
+        "recall": 0.4483522072285889,
+        "f1": 0.4078147768363106,
+        "iou": 0.2561352604604496,
+        "area_bias": 1.198803146402658
+      },
+      "S1_excl_permanent": {
+        "TP": 131029,
+        "FP": 219975,
+        "FN": 111524,
+        "TN": 10574025,
+        "precision": 0.37329774019669293,
+        "recall": 0.5402077071815232,
+        "f1": 0.4415043542574681,
+        "iou": 0.28328879548913793,
+        "area_bias": 1.4471228968514098
+      },
+      "S2_prior_only_unknown": {
+        "TP": 132237,
+        "FP": 196547,
+        "FN": 162703,
+        "TN": 10512595,
+        "precision": 0.4022002287215923,
+        "recall": 0.4483522072285889,
+        "f1": 0.4240240875771976,
+        "iou": 0.2690549292249846,
+        "area_bias": 1.1147487624601613
+      },
+      "S3_excl_boundary": {
+        "TP": 69602,
+        "FP": 185768,
+        "FN": 52542,
+        "TN": 10455801,
+        "precision": 0.2725535497513412,
+        "recall": 0.5698356038773906,
+        "f1": 0.36873864280529994,
+        "iou": 0.22604510379588974,
+        "area_bias": 2.0907289756353156
+      }
+    },
+    "scores": {
+      "primary": 0.4078147768363106,
+      "S1_excl_permanent": 0.4415043542574681,
+      "S2_prior_only_unknown": 0.4240240875771976,
+      "S3_excl_boundary": 0.36873864280529994
+    },
+    "thesis_score_domain": "S1_excl_permanent",
+    "paper_f1_delivered_map": 0.4415043542574681
+  }
+}

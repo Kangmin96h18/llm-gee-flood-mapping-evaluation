@@ -1,0 +1,87 @@
+{
+  "task_id": "L2_harvey_liberty_ki",
+  "created_utc": "2026-10-27T11:42:20.382400+00:00",
+  "review_status": "pending LONGRUN review",
+  "county_mask_status": "asset_verified",
+  "identity": "personal GEE account, deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "953a32fc823d4ce096381f839296d16702350aa5ad9ce6c704e62d6e5ffafb85",
+    "post_water.tif": "438aee8f5ef71aff0f45d1cb06137e6f43d3be9b8547fad58044dce4f069a2bb",
+    "pre_water.tif": "98b37fc77af40f20a607d730c35eb349f33cb0340dc7f43a81b8a67f48484930",
+    "result.json": "5fafcd3a2cff8f2360e83d71e31b2e2533c3fb720149df2f63496de7610d8250"
+  },
+  "triple_check": {
+    "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\triple_verification.json",
+    "sha256": "b38c25aac17333cd3a3667eb7d7af74a07886ebe7d2c6341fb068fae736d3758",
+    "location": "$"
+  },
+  "local_check": {
+    "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\local_verification\\comparison.json",
+    "sha256": "29df75da61c91e7f09ca13c0e0b6a33cc280475dc6909fe36590b3822ef94be1"
+  },
+  "input_domains": {
+    "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\input_domains.npz",
+    "sha256": "6804e3e7d3e32063cc5b64ee45509acb2675e4385b740d5dfdadd3b93ffe6969",
+    "location": "$"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\harvey_liberty\\pre_VV_float64.tif",
+        "sha256": "8f2bf49db852024a2e713cfc2be90ae373b1510a1e603ff0a325aa9417615ef5",
+        "location": "$"
+      },
+      "post": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\harvey_liberty\\post_VV_float64.tif",
+        "sha256": "f2089a3f292f6dabca4938551af23e37088859b25e30c9910fa7eb41088b36d0",
+        "location": "$"
+      }
+    },
+    "input_domains": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\input_domains.npz",
+    "counts": {
+      "C": 10694951,
+      "pre": 10691525,
+      "post": 10693893,
+      "both": 10691525,
+      "jrc_known": 10694912,
+      "permanent": 72531
+    }
+  },
+  "GEE_runs": {
+    "primary1": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\reference_runs\\run_19",
+    "primary2": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\reference_runs\\run_20",
+    "alternative": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\reference_runs\\run_21"
+  },
+  "asset_verification": {
+    "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_17\\harvey_liberty\\verification.json",
+    "sha256": "1e72e19324e1c2ff093cadae71d66a0f4cd3647a8877582b4182d5f8c3e16bbf",
+    "location": "$"
+  },
+  "source_code": {
+    "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\reference_solution.py",
+    "sha256": "6e4863c2925d2f6971d3695ae9a75fa8dea52c7cdff438f3fff244fa63dcd29a",
+    "location": "$"
+  },
+  "alternative_code": {
+    "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\alternative_solution.py",
+    "sha256": "85bfe3718f26a807c3aa7539d8720f9e41ef2c95ccecca6de8b7d5b081229d9d",
+    "location": "$"
+  },
+  "GEE_run_records": {
+    "19": {
+      "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\reference_runs\\run_19\\verification.json",
+      "sha256": "ed066e10d5cc9b22724e0db9157f64643959ecb08438f117600ffc9cde6f9486",
+      "location": "$"
+    },
+    "20": {
+      "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\reference_runs\\run_20\\verification.json",
+      "sha256": "ff50d93f851b5724a4713c89ee9690cb36b5ec7928e98e624fbc3b382fc2ce9b",
+      "location": "$"
+    },
+    "21": {
+      "path": "evaluator_only\\L2_harvey_liberty_ki\\reference_versions\\asset_20261027\\reference_runs\\run_21\\verification.json",
+      "sha256": "c0dfe030999be063b08f9db3e01321abf9e38a8f2d3014d2d840c5cc2ad1146c",
+      "location": "$"
+    }
+  }
+}

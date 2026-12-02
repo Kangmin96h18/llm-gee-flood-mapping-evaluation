@@ -1,0 +1,59 @@
+{
+  "task_id": "L2_harvey_galveston_cd",
+  "gee_project": "YOUR_EE_PROJECT",
+  "crs": "EPSG:5070",
+  "window_transform": [
+    10,
+    0,
+    70330,
+    0,
+    -10,
+    721860
+  ],
+  "width": 4096,
+  "height": 4096,
+  "window_offsets_in_parent": {
+    "row": 6656,
+    "col": 6656
+  },
+  "pre_id": "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170818T122205_20170818T122235_006994_00C525_B566",
+  "post_id": "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF",
+  "histogram": {
+    "min": -40,
+    "max": 10,
+    "bins": 256
+  },
+  "max_pixels": 100000000,
+  "tile_scale": 4,
+  "threshold_range": [
+    -30,
+    -5
+  ],
+  "jrc": {
+    "collection": "JRC/GSW1_4/YearlyHistory",
+    "year": 2016,
+    "band": "waterClass",
+    "valid_obs": "JRC/GSW1_4/Metadata band valid_obs"
+  },
+  "contract": "change_detection",
+  "allowed_outputs": [
+    "flood"
+  ],
+  "k": 1.5,
+  "county_asset_id": "projects/YOUR_EE_PROJECT/assets/s24_20261027_harvey_galveston_county_10m",
+  "county_asset_band": "b1",
+  "county_asset_grid": {
+    "width": 4096,
+    "height": 4096,
+    "crs": "EPSG:5070",
+    "transform": [
+      10,
+      0,
+      70330,
+      0,
+      -10,
+      721860
+    ]
+  },
+  "county_asset_update_time": "2026-10-27T11:00:29.463060Z"
+}

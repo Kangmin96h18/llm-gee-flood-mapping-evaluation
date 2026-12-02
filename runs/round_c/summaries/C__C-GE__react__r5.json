@@ -1,0 +1,141 @@
+{
+  "run_id": "C__C-GE__react__r5",
+  "slot_id": "C__C-GE__react__r5",
+  "setting": {
+    "model_id": "C-GE",
+    "model": "google/gemini-4-argon",
+    "condition": "react",
+    "planned_replicate": 5,
+    "n_versions": 3,
+    "n_probes": 6
+  },
+  "run_metrics": {
+    "model": "google/gemini-4-argon",
+    "input_tokens": 221116,
+    "output_tokens": 46961,
+    "api_calls": 10,
+    "model_actual_usd": "0.6154230",
+    "actual_openrouter_cost_usd": "0.6154230",
+    "actual_cost_complete": true,
+    "known_actual_subtotal_usd": "0.6154230",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 738.542689200025
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 16, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 15, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 178, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 145, in main\r\n    receipt = runner_io_open.save_raster(flood_out, \"flood\")\r\n  File \".\\runner_io_open.py\", line 135, in save_raster\r\n    payload = _download(encoded, task)\r\n  File \".\\runner_io_open.py\", line 99, in _download\r\n    with urllib.request.urlopen(url, timeout=timeout) as response:\r\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\_s30_runtime_net.py\", line 35, in urlopen\r\n    try:return urllib_original(url,*a,**kw)\r\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\r\n  File \".\\_offline_network_guard.py\", line 24, in guarded_urlopen\r\n    def guarded_urlopen(value,*a,**kw):url(value,'urllib');return original_urlopen(value,*a,**kw)\r\n                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 189, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 495, in open\r\n    response = meth(req, response)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 604, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 533, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 466, in _call_chain\r\n    result = func(*args)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 613, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 400: Bad Request\r\n"
+      },
+      "program": "programs/C__C-GE__react__r5/v0.py",
+      "archived_sha256": "8bd045336a26842ab143bd2d3a7036102fd058684077a4be3e82842cbaffcc45",
+      "source_sha256": "8bd045336a26842ab143bd2d3a7036102fd058684077a4be3e82842cbaffcc45",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": false,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 16, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 15, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 131, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 98, in main\r\n    receipt = runner_io_open.save_raster(flood_out, \"flood\")\r\n  File \".\\runner_io_open.py\", line 135, in save_raster\r\n    payload = _download(encoded, task)\r\n  File \".\\runner_io_open.py\", line 99, in _download\r\n    with urllib.request.urlopen(url, timeout=timeout) as response:\r\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\_s30_runtime_net.py\", line 35, in urlopen\r\n    try:return urllib_original(url,*a,**kw)\r\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\r\n  File \".\\_offline_network_guard.py\", line 24, in guarded_urlopen\r\n    def guarded_urlopen(value,*a,**kw):url(value,'urllib');return original_urlopen(value,*a,**kw)\r\n                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 189, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 495, in open\r\n    response = meth(req, response)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 604, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 533, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 466, in _call_chain\r\n    result = func(*args)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 613, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 400: Bad Request\r\n"
+      },
+      "program": "programs/C__C-GE__react__r5/v1.py",
+      "archived_sha256": "079dcbfab2c9f4213ab06b869f8128f9394e91be1f3ecaf62a1d44b2819159d6",
+      "source_sha256": "079dcbfab2c9f4213ab06b869f8128f9394e91be1f3ecaf62a1d44b2819159d6",
+      "status": "extracted"
+    },
+    {
+      "index": 2,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "program": "programs/C__C-GE__react__r5/v2.py",
+      "archived_sha256": "bdbc08bcf529f638377b6f1db7990ec9e88b26c4afb6ef9c8163cc1c05e10133",
+      "source_sha256": "bdbc08bcf529f638377b6f1db7990ec9e88b26c4afb6ef9c8163cc1c05e10133",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 2,
+  "final_program": "programs/C__C-GE__react__r5/final.py",
+  "last_generated_program": "programs/C__C-GE__react__r5/v2.py",
+  "delivery_and_scoring": {
+    "delivered": true,
+    "violation": false,
+    "method": "change_detection",
+    "unfiltered": {
+      "primary": {
+        "TP": 122651,
+        "FP": 374525,
+        "FN": 172289,
+        "TN": 10447879,
+        "precision": 0.24669533525351184,
+        "recall": 0.41585068149454124,
+        "f1": 0.3096793903923163,
+        "iou": 0.18320748657510103,
+        "area_bias": 1.685685224113379
+      },
+      "S1_excl_permanent": {
+        "TP": 121053,
+        "FP": 372888,
+        "FN": 121500,
+        "TN": 10421112,
+        "precision": 0.24507582889454407,
+        "recall": 0.4990785519041199,
+        "f1": 0.328727728942802,
+        "iou": 0.19669310299443812,
+        "area_bias": 2.0364250287566015
+      },
+      "S2_prior_only_unknown": {
+        "TP": 122651,
+        "FP": 349531,
+        "FN": 172289,
+        "TN": 10359611,
+        "precision": 0.25975365431126135,
+        "recall": 0.41585068149454124,
+        "f1": 0.31976921532689717,
+        "iou": 0.19031267504666619,
+        "area_bias": 1.600942564589408
+      },
+      "S3_excl_boundary": {
+        "TP": 64964,
+        "FP": 339643,
+        "FN": 57180,
+        "TN": 10301926,
+        "precision": 0.1605607416579545,
+        "recall": 0.5318640293424155,
+        "f1": 0.24665923747653065,
+        "iou": 0.14067957738091372,
+        "area_bias": 3.3125409352894946
+      }
+    },
+    "scores": {
+      "primary": 0.3096793903923163,
+      "S1_excl_permanent": 0.328727728942802,
+      "S2_prior_only_unknown": 0.31976921532689717,
+      "S3_excl_boundary": 0.24665923747653065
+    },
+    "thesis_score_domain": "S1_excl_permanent",
+    "paper_f1_delivered_map": 0.328727728942802
+  }
+}

@@ -1,0 +1,5 @@
+group,stratum,condition,planned,submitted,delivered,mean_f1_delivered,mean_f1_all_planned_nondelivery_zero
+all,all,,15,13,10,0.3543329249678496,0.23622194997856644
+model_and_condition,C-GE,react,5,4,4,0.3652769819490031,0.29222158555920247
+model_and_condition,C-OA,fixed,5,5,3,0.29990620917999383,0.17994372550799628
+model_and_condition,C-OA,react,5,4,3,0.39416756478083426,0.23650053886850056

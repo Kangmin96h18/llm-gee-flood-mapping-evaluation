@@ -1,0 +1,86 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_cd__C-GE__P3__r1",
+  "slot_id": "A__L2_harvey_w0_cd__C-GE__P3__rep1",
+  "setting": {
+    "full_plan_index": 328,
+    "model_id": "C-GE",
+    "condition": "P3",
+    "task_id": "L2_harvey_w0_cd",
+    "level": "L2",
+    "planned_replicate": 1,
+    "recorded_replicate": 1,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "google/gemini-4-argon",
+    "input_tokens": 23012,
+    "output_tokens": 7539,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 1,
+    "model_actual_usd": "0.121414000",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 142.39175880001858
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "n_equal": true,
+          "mean_equal": true,
+          "std_equal": true,
+          "threshold_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 57.96557879995089
+        },
+        "agreement": {
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 1
+          }
+        }
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_cd__C-GE__P3__r1/v0.py",
+      "archived_sha256": "f3658838a1005c17477fef6a571f461df63cdf370741807da89184ebd10a7ea0",
+      "source_sha256": "f3658838a1005c17477fef6a571f461df63cdf370741807da89184ebd10a7ea0",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/A_remaining__L2_harvey_w0_cd__C-GE__P3__r1/final.py",
+  "last_generated_program": "programs/A_remaining__L2_harvey_w0_cd__C-GE__P3__r1/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

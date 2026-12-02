@@ -1,0 +1,87 @@
+{
+  "task_id": "L2_florence_brunswick_ki",
+  "created_utc": "2026-10-27T11:42:26.555550+00:00",
+  "review_status": "pending LONGRUN review",
+  "county_mask_status": "asset_verified",
+  "identity": "personal GEE account, deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "fc97b830537914ee8fe3c82bea627bf750018b5aa259be13fe00a3e2fa614eb8",
+    "post_water.tif": "db3bcfbc2668946c13e8f539911406557e1210da431e86e974daab4fd612f02c",
+    "pre_water.tif": "20ce80257953f95e0330902a076236ee00586fdad432e2070cc9700c36fa8661",
+    "result.json": "b4678f4c1417bd2e59181f072c3221e7323076bd5dc8f8ec5729a3f4dda62650"
+  },
+  "triple_check": {
+    "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\triple_verification.json",
+    "sha256": "d6b4164235983612fb728f144a3288eca972c8ec744f31526059a5d5d59c1939",
+    "location": "$"
+  },
+  "local_check": {
+    "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\local_verification\\comparison.json",
+    "sha256": "6d892db87bc2e6ab80559a8497b0a096329a28accd26389efcd1b85a652ed548"
+  },
+  "input_domains": {
+    "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\input_domains.npz",
+    "sha256": "419492b40e156f0ae1440b444aa6405ed087aaad85b8c1c28be1bab910f1f6f6",
+    "location": "$"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\florence_brunswick\\pre_VV_float64.tif",
+        "sha256": "57742bc1b1651aba330547f520d63048af307a78148e69294518878b6564f6ce",
+        "location": "$"
+      },
+      "post": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\florence_brunswick\\post_VV_float64.tif",
+        "sha256": "aef0cb531d5d6d7fa9ed8a60ff7dace87671fe87236d1bbce5dfe6a3dfad895e",
+        "location": "$"
+      }
+    },
+    "input_domains": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\input_domains.npz",
+    "counts": {
+      "C": 10919806,
+      "pre": 10919806,
+      "post": 10919806,
+      "both": 10919806,
+      "jrc_known": 10919806,
+      "permanent": 543451
+    }
+  },
+  "GEE_runs": {
+    "primary1": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\reference_runs\\run_19",
+    "primary2": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\reference_runs\\run_20",
+    "alternative": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\reference_runs\\run_21"
+  },
+  "asset_verification": {
+    "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_17\\florence_brunswick\\verification.json",
+    "sha256": "825c62f0b96a3df5e0e46caadcea2802ee1ba046a6de8ced0783a71cdd609802",
+    "location": "$"
+  },
+  "source_code": {
+    "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\reference_solution.py",
+    "sha256": "6e4863c2925d2f6971d3695ae9a75fa8dea52c7cdff438f3fff244fa63dcd29a",
+    "location": "$"
+  },
+  "alternative_code": {
+    "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\alternative_solution.py",
+    "sha256": "85bfe3718f26a807c3aa7539d8720f9e41ef2c95ccecca6de8b7d5b081229d9d",
+    "location": "$"
+  },
+  "GEE_run_records": {
+    "19": {
+      "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\reference_runs\\run_19\\verification.json",
+      "sha256": "fae73bf89287b5c3322ae641e4c96b25379db85dcff5b769fac7ff278f059675",
+      "location": "$"
+    },
+    "20": {
+      "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\reference_runs\\run_20\\verification.json",
+      "sha256": "c2565ef9c01c86ecaba6d8731d7e360564c5f41df8d21895c1607b8575d5cf91",
+      "location": "$"
+    },
+    "21": {
+      "path": "evaluator_only\\L2_florence_brunswick_ki\\reference_versions\\asset_20261027\\reference_runs\\run_21\\verification.json",
+      "sha256": "9a9f4b43529c3a5a69cac2de695bfc7e4439581bf58197f36e11cc63f2cc7acf",
+      "location": "$"
+    }
+  }
+}

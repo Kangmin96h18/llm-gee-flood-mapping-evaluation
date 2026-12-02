@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R03_C2_r3",
+  "setting": {
+    "card_id": "R03",
+    "combination": "C-GE/P5",
+    "model_id": "C-GE",
+    "condition": "P5",
+    "repeat": 3
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The task specification requires calling cd_threshold(n, sum_d, sum_d2, k) by reading k from task.json (\"Call cd_threshold(n, sum_d, sum_d2, k), reading k from task.json\"), but the supplied task.json does not contain a \"k\" field or specify the numeric value of k.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.008123",
+    "api_attempts": 1,
+    "elapsed_seconds": 27.561545899996418,
+    "usage": {
+      "prompt_tokens": 11604,
+      "completion_tokens": 306,
+      "total_tokens": 11910,
+      "cost": "0.008123",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 9550,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.008123",
+        "upstream_inference_prompt_cost": "0.005063",
+        "upstream_inference_completions_cost": "0.00306"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 199,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "google/gemini-4-argon",
+    "provider": "Google AI Studio"
+  }
+}

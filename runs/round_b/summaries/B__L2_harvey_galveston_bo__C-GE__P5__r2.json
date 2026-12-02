@@ -1,0 +1,126 @@
+{
+  "run_id": "B__L2_harvey_galveston_bo__C-GE__P5__r2",
+  "slot_id": "B__L2_harvey_galveston_bo__C-GE__P5__r2",
+  "setting": {
+    "sequence_number": 179,
+    "model_id": "C-GE",
+    "model": "google/gemini-4-argon",
+    "condition": "P5",
+    "task_id": "L2_harvey_galveston_bo",
+    "level": "L2",
+    "planned_replicate": 2,
+    "n_versions": 2,
+    "n_probes": 6
+  },
+  "run_metrics": {
+    "model": "google/gemini-4-argon",
+    "input_tokens": 168113,
+    "output_tokens": 27015,
+    "api_calls": 9,
+    "model_actual_usd": "0.3791360",
+    "actual_openrouter_cost_usd": "0.3791360",
+    "actual_cost_complete": true,
+    "known_actual_subtotal_usd": "0.3791360",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 677.0999181999359
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nen-eval\\runs\\main_B_resume_20261031_s312\\trajectories\\B__L2_harvey_galveston_bo__C-GE__P5__r2\\v0\\work\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 418, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 391, in main\r\n    \"flood\": rio.save_raster(flood, \"flood\"),\r\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\r\n  File \".\\runner_io_s24.py\", line 139, in save_raster\r\n    payload = _download(encoded, task)\r\n  File \".\\runner_io_s24.py\", line 103, in _download\r\n    with urllib.request.urlopen(url, timeout=timeout) as response:\r\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\_s30_runtime_net.py\", line 35, in urlopen\r\n    try:return urllib_original(url,*a,**kw)\r\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\r\n  File \".\\_offline_network_guard.py\", line 24, in guarded_urlopen\r\n    def guarded_urlopen(value,*a,**kw):url(value,'urllib');return original_urlopen(value,*a,**kw)\r\n                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 189, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 495, in open\r\n    response = meth(req, response)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 604, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 533, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 466, in _call_chain\r\n    result = func(*args)\r\n  File \"LOCAL_HOME\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\urllib\\request.py\", line 613, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 503: Service Unavailable\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/B__L2_harvey_galveston_bo__C-GE__P5__r2/v0.py",
+      "archived_sha256": "c4b94983c08996aceb08a316d92e027b1b2c9994e42379b7c6bbe75c729c20be",
+      "source_sha256": "c4b94983c08996aceb08a316d92e027b1b2c9994e42379b7c6bbe75c729c20be",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "pre_status_equal": true,
+          "pre_split_index_equal": true,
+          "pre_tile_valid_pixels_equal": true,
+          "pre_selected_tiles_equal": true,
+          "pre_pooled_histogram_counts_equal": true,
+          "pre_threshold_equal": true,
+          "pre_criterion_equal": true,
+          "pre_tile_bmax_equal": true,
+          "post_status_equal": true,
+          "post_split_index_equal": true,
+          "post_tile_valid_pixels_equal": true,
+          "post_selected_tiles_equal": true,
+          "post_pooled_histogram_counts_equal": true,
+          "post_threshold_equal": true,
+          "post_criterion_equal": true,
+          "post_tile_bmax_equal": true,
+          "pre_water_raster_equal": true,
+          "post_water_raster_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 285.0226816999493
+        },
+        "agreement": {
+          "pre_water": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          },
+          "post_water": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          },
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          }
+        }
+      },
+      "program": "programs/B__L2_harvey_galveston_bo__C-GE__P5__r2/v1.py",
+      "archived_sha256": "63bffff403362c61e3aaf0950b1618b8d8fec402fda9cb6266d0952baab6c02d",
+      "source_sha256": "63bffff403362c61e3aaf0950b1618b8d8fec402fda9cb6266d0952baab6c02d",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 1,
+  "final_program": "programs/B__L2_harvey_galveston_bo__C-GE__P5__r2/final.py",
+  "last_generated_program": "programs/B__L2_harvey_galveston_bo__C-GE__P5__r2/v1.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "user_confirmed": true
+  }
+}

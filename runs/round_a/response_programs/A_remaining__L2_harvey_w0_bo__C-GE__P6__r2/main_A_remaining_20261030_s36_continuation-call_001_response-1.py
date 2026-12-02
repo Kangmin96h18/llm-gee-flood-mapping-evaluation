@@ -1,0 +1,35 @@
+import ee, json
+
+cfg = {
+  "crs": "EPSG:5070",
+  "window_transform": [10, 0, 49850, 0, -10, 788420],
+  "width": 4096,
+  "height": 4096,
+  "pre_id": "COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170818T122205_20170818T122235_006994_00C525_B566",
+  "county_asset_id": "projects/YOUR_EE_PROJECT/assets/main_study_s12a_20261021/harris_county_parent_10m_sample",
+}
+county = ee.Image(cfg["county_asset_id"]).select("b1")
+img = ee.Image(cfg["pre_id"]).select("VV").toDouble().updateMask(county)
+valid_img = img.multiply(0).add(1).rename("valid")
+comb = ee.Image.cat(img, valid_img)
+
+def region(row, col, size=512):
+    tr = cfg["window_transform"]
+    left, top = tr[2] + col * 10, tr[5] - row * 10
+    return ee.Geometry.Rectangle([left, top - size * 10, left + size * 10, top],
+                                 proj=ee.Projection(cfg["crs"]), geodesic=False)
+
+r_args = {'crs': cfg['crs'], 'crsTransform': cfg['window_transform'], 'maxPixels': 100000000, 'tileScale': 4, 'bestEffort': False}
+hist_red = ee.Reducer.fixedHistogram(-40, 10, 256, False).unweighted()
+sum_red = ee.Reducer.sum().unweighted()
+
+# Test batching 8 tiles in a row with ee.List
+row_list = []
+for col in range(0, 4096, 512):
+    geom = region(0, col, 512)
+    h = img.reduceRegion(reducer=hist_red, geometry=geom, **r_args).get('VV')
+    v = valid_img.reduceRegion(reducer=sum_red, geometry=geom, **r_args).get('valid')
+    row_list.append(ee.Dictionary({'h': h, 'v': v}))
+
+res = ee.List(row_list).getInfo()
+print("Row 0 len:", len(res), "v0:", res[0]['v'], "h0 len:", len(res[0]['h']))

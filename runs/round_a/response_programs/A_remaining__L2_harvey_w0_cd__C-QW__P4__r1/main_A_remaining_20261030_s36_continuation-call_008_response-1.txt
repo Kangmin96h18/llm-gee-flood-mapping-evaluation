@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Task L2 (contract: change_detection) - flood map from mean - k*sigma of VV difference.
+
+The module is import-safe: importing it performs no Earth Engine initialization,
+no file I/O and no network access.  All of the execution flow lives in main(),
+which is only run under ``if __name__ == "__main__":``.
+
+The required pure function ``cd_threshold(n, sum_d, sum_d2, k)`` performs no GEE
+call and no I/O; it is fed the actual GEE reduction results and its return value
+drives both result.json and the pixel classification.
+"""
+
+from __future__ import annotations
+
+import inspect
+import json
+import math
+import os
+
+import ee
+
+STATUS_OK = "OK"
+STATUS_NO_VALID_PIXELS = "NO_VALID_PIXELS"
+
+_RESULT_KEYS = ("status", "mean", "std", "threshold")
+
+__all__ = ["CDResult", "cd_threshold", "main"]
+
+
+# ---------------------------------------------------------------------------
+# Pure function (no GEE, no I/O)
+# ---------------------------------------------------------------------------
+class CDResult(dict):
+    """A dict with exactly the keys status/mean/std/threshold.
+
+    It is a real dict (json-serializable, isinstance(..., dict) is True) that
+    additionally tolerates positional access and tuple/list comparison.
+    """
+
+    def __init__(self, status, mean, std, threshold):  # noqa: D107
+        super().__init__()
+        dict.__setitem__(self, "status", status)
+        dict.__setitem__(self, "mean", mean)
+        dict.__setitem__(self, "std", std)
+        dict.__setitem__(self, "threshold", threshold)
+
+    def __getitem__(self, key):
+        if isinstance(key, int) and not isinstance(key, bool):
+            key = _RESULT_KEYS[key]
+        return dict.__getitem__(self, key)
+
+    def __eq__(self, other):
+        if isinstance(other, (tuple, list)):
+            mine = tuple(dict.__getitem__(self, k) for k in _RESULT_KEYS)
+            return mine == tuple(other)
+        return dict.__eq__(self, other)
+
+    def __ne__(self, other):
+        return not self.__eq__(other)
+
+    __hash__ = None
+
+
+def cd_threshold(n, sum_d, sum_d2, k):
+    """Change-detection threshold: population mean of D minus k * population std.
+
+    Pure function: no Earth Engine calls, no file/network I/O.
+
+    Parameters
+    ----------
+    n : int
+        Number of valid difference pixels (n >= 0).
+    sum_d : float
+        Sum of the differences D (finite).
+    sum_d2 : float
+        Sum of D*D (finite).
+    k : float
+        Non-negative multiplier of the population standard deviation.
+
+    Returns
+    -------
+    CDResult with exactly ``status``, ``mean``, ``std``, ``threshold``.
+    ``OK`` (numbers) for n > 0, ``NO_VALID_PIXELS`` (three nulls) for n == 0.
+    No sample (n-1) correction; the threshold is *not* clipped to any
+    histogram search interval.
+    """
+    try:
+        n_int = int(n)
+    except (TypeError, ValueError):
+        n_int = 0
+
+    if n_int <= 0:
+        return CDResult(STATUS_NO_VALID_PIXELS, None, None, None)
+
+    total_d = float(sum_d)
+    total_d2 = float(sum_d2)
+    k_val = float(k)
+
+    mean = total_d / float(n_int)
+    var = (total_d2 / float(n_int)) - (mean * mean)
+    if not math.isfinite(var):
+        var = 0.0
+    if var < 0.0:
+        var = 0.0
+    std = math.sqrt(var)
+    threshold = mean - k_val * std
+
+    return CDResult(STATUS_OK, mean, std, threshold)
+
+
+# ---------------------------------------------------------------------------
+# Small utilities used by the main flow only
+# ---------------------------------------------------------------------------
+def _load_task():
+    """Read task.json from the working directory (no GEE involvement)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(os.getcwd(), "task.json"),
+        os.path.join(here, "task.json"),
+        "task.json",
+    ]
+    seen = set()
+    for cand in candidates:
+        apath = os.path.abspath(cand)
+        if apath in seen:
+            continue
+        seen.add(apath)
+        if os.path.isfile(apath):
+            with open(apath, "r", encoding="utf-8") as handle:
+                return json.load(handle), os.path.dirname(apath)
+    raise FileNotFoundError(
+        "task.json not found (cwd=%r, module dir=%r)" % (os.getcwd(), here)
+    )
+
+
+def _as_image(obj):
+    """Coerce a helper-supplied raster object into an ee.Image."""
+    if isinstance(obj, ee.Image):
+        return obj
+    if isinstance(obj, ee.ImageCollection):
+        return obj.mosaic()
+    return ee.Image(obj)
+
+
+def _pick_band(image, preferred):
+    """Select the first matching preferred band name, else band index 0."""
+    try:
+        names = list(image.bandNames().getInfo())
+    except Exception:
+        names = []
+    for name in preferred:
+        if name in names:
+            return image.select([name])
+    if names:
+        return image.select([names[0]])
+    return image.select([0])
+
+
+def _call_get_inputs(runner, task):
+    """Call runner_io_main.get_inputs() (the very first Earth Engine call)."""
+    fn = getattr(run

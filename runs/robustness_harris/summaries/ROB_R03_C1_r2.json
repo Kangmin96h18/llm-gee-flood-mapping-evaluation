@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R03_C1_r2",
+  "setting": {
+    "card_id": "R03",
+    "combination": "C-OA/P4",
+    "model_id": "C-OA",
+    "condition": "P4",
+    "repeat": 2
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The task requires reading k from task.json to compute the CD threshold, but the supplied task.json contains no k value. Please supply the nonnegative k parameter.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0010569",
+    "api_attempts": 1,
+    "elapsed_seconds": 1.9002442999917548,
+    "usage": {
+      "prompt_tokens": 4712,
+      "completion_tokens": 58,
+      "total_tokens": 4770,
+      "cost": "0.0010569",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 4709,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0010569",
+        "upstream_inference_prompt_cost": "0.0004769",
+        "upstream_inference_completions_cost": "0.00058"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "openai/gpt-6.1-sol",
+    "provider": "OpenAI"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R03_C1_r1",
+  "setting": {
+    "card_id": "R03",
+    "combination": "C-OA/P4",
+    "model_id": "C-OA",
+    "condition": "P4",
+    "repeat": 1
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": true,
+    "passed": true,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The task requires reading k from task.json to compute threshold = mean - k * std, but the supplied task.json has no k field. Please specify k (and include it in task.json).",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0124285",
+    "api_attempts": 1,
+    "elapsed_seconds": 2.0021641999919666,
+    "usage": {
+      "prompt_tokens": 4712,
+      "completion_tokens": 65,
+      "total_tokens": 4777,
+      "cost": "0.0124285",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 4709,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0124285",
+        "upstream_inference_prompt_cost": "0.0117785",
+        "upstream_inference_completions_cost": "0.00065"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "openai/gpt-6.1-sol",
+    "provider": "OpenAI"
+  }
+}

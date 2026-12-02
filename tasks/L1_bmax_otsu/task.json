@@ -1,0 +1,14 @@
+{
+  "id": "L1_bmax_otsu",
+  "level": "L1",
+  "contract": "bmax_otsu",
+  "card": "card.md",
+  "demo": "demo_E2.md",
+  "public_checks": "public_checks.json",
+  "timeout_s": 60,
+  "demo_three": [
+    "demo_E1.md",
+    "demo_E2.md",
+    "demo_E3.md"
+  ]
+}

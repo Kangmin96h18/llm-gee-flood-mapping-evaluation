@@ -1,0 +1,102 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_ki__C-GE__P6__r2",
+  "slot_id": "A__L2_harvey_w0_ki__C-GE__P6__rep2",
+  "setting": {
+    "full_plan_index": 224,
+    "model_id": "C-GE",
+    "condition": "P6",
+    "task_id": "L2_harvey_w0_ki",
+    "level": "L2",
+    "planned_replicate": 2,
+    "recorded_replicate": 2,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "google/gemini-4-argon",
+    "input_tokens": 25858,
+    "output_tokens": 4318,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 1,
+    "model_actual_usd": "0.094896000",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 187.24547740002163
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "pre_status_equal": true,
+          "pre_split_index_equal": true,
+          "pre_histogram_counts_equal": true,
+          "pre_threshold_equal": true,
+          "pre_criterion_equal": true,
+          "post_status_equal": true,
+          "post_split_index_equal": true,
+          "post_histogram_counts_equal": true,
+          "post_threshold_equal": true,
+          "post_criterion_equal": true,
+          "pre_water_raster_equal": true,
+          "post_water_raster_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 135.70133049995638
+        },
+        "agreement": {
+          "pre_water": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          },
+          "post_water": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          },
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          }
+        }
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_ki__C-GE__P6__r2/v0.py",
+      "archived_sha256": "89a35c1e68b0ce88cefbfa6fc6abac107ca5d8b651c13eca7f06aac3de0d3a9f",
+      "source_sha256": "89a35c1e68b0ce88cefbfa6fc6abac107ca5d8b651c13eca7f06aac3de0d3a9f",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/A_remaining__L2_harvey_w0_ki__C-GE__P6__r2/final.py",
+  "last_generated_program": "programs/A_remaining__L2_harvey_w0_ki__C-GE__P6__r2/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

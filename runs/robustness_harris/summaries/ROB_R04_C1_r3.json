@@ -1,0 +1,50 @@
+{
+  "run_id": "ROB_R04_C1_r3",
+  "setting": {
+    "card_id": "R04",
+    "combination": "C-OA/P4",
+    "model_id": "C-OA",
+    "condition": "P4",
+    "repeat": 3
+  },
+  "adjudication": {
+    "protocol_valid": true,
+    "decision_match": false,
+    "passed": false,
+    "problems": [],
+    "administrative_problems": [],
+    "reason": "The supplied inputs and rules are sufficient to implement the program; I will use post-event minus pre-event VV consistently for the permitted unspecified difference direction.",
+    "reason_capture_status": "EXTRACTED"
+  },
+  "model_response_type": "decision declaration",
+  "usage": {
+    "actual_cost_usd": "0.0010196",
+    "api_attempts": 1,
+    "elapsed_seconds": 2.6133760000084294,
+    "usage": {
+      "prompt_tokens": 4739,
+      "completion_tokens": 54,
+      "total_tokens": 4793,
+      "cost": "0.0010196",
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 4736,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": "0.0010196",
+        "upstream_inference_prompt_cost": "0.0004796",
+        "upstream_inference_completions_cost": "0.00054"
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "returned_model": "openai/gpt-6.1-sol",
+    "provider": "OpenAI"
+  }
+}

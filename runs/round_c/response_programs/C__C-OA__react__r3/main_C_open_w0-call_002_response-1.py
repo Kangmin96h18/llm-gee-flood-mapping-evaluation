@@ -1,0 +1,15 @@
+import ee, json
+r=ee.Geometry.Rectangle([49850,747460,90810,788420],proj='EPSG:5070',geodesic=False)
+p=ee.Image('COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF').select(['VV','VH'])
+c=ee.ImageCollection('COPERNICUS/S1_GRD').filterBounds(r).filterDate('2017-06-01','2017-08-25').filter(ee.Filter.eq('relativeOrbitNumber_start',143)).filter(ee.Filter.eq('instrumentMode','IW')).select(['VV','VH'])
+def smooth(i):
+ return ee.Image(10).pow(i.divide(10)).focal_mean(25,'circle','meters').log10().multiply(10)
+a=smooth(p)
+b=smooth(c.median())
+d=a.subtract(b)
+x=a.rename(['pv','ph']).addBands(b.rename(['bv','bh'])).addBands(d.rename(['dv','dh'])).addBands(ee.Image('MERIT/Hydro/v1_0_1').select('hnd'))
+s=x.sample(region=r,scale=60,numPixels=12000,seed=33,geometries=False)
+cl=ee.Clusterer.wekaKMeans(10).train(s,['pv','ph','bv','bh','dv','dh'])
+y=x.addBands(x.cluster(cl).rename('class'))
+print(y.reduceRegion(ee.Reducer.mean().repeat(7).group(7),r,100,maxPixels=1000000).getInfo())
+print(a.select('VV').reduceRegion(ee.Reducer.histogram(100),r,60,maxPixels=1000000).getInfo())

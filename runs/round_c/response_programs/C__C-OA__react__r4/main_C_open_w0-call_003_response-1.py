@@ -1,0 +1,8 @@
+roi=ee.Geometry.Rectangle([49850,747460,90810,788420], 'EPSG:5070',False)
+post0=ee.Image('COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF')
+c=ee.ImageCollection('COPERNICUS/S1_GRD').filterBounds(roi).filterDate('2017-07-10','2017-08-25').filter(ee.Filter.eq('relativeOrbitNumber_start',143)).filter(ee.Filter.eq('platform_number','B')).select(['VV','VH'])
+post=post0.select(['VV','VH']).focal_median(25,'circle','meters')
+pre=c.median().setDefaultProjection(post0.select('VV').projection()).focal_median(25,'circle','meters')
+im=post.rename(['postVV','postVH']).addBands(pre.rename(['preVV','preVH'])).addBands(post.subtract(pre).rename(['dVV','dVH']))
+s=im.sample(region=roi,scale=30,numPixels=10000,seed=4)
+print(s.reduceColumns(ee.Reducer.percentile([1,5,10,25,50,75,90,95,99]).repeat(6),['postVV','postVH','preVV','preVH','dVV','dVH']).getInfo())

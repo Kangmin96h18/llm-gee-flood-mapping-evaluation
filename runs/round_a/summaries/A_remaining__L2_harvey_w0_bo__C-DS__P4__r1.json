@@ -1,0 +1,128 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_bo__C-DS__P4__r1",
+  "slot_id": "A__L2_harvey_w0_bo__C-DS__P4__rep1",
+  "setting": {
+    "full_plan_index": 246,
+    "model_id": "C-DS",
+    "condition": "P4",
+    "task_id": "L2_harvey_w0_bo",
+    "level": "L2",
+    "planned_replicate": 1,
+    "recorded_replicate": 1,
+    "n_versions": 2,
+    "n_probes": 6
+  },
+  "run_metrics": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "input_tokens": 157235,
+    "output_tokens": 38100,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 12,
+    "model_actual_usd": "0.023903682",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 347.33275239996146
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\_helpers.py\", line 130, in positional_wrapper\r\n    return wrapped(*args, **kwargs)\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\googleapiclient\\http.py\", line 938, in execute\r\n    raise HttpError(resp, content, uri=self.uri)\r\ngoogleapiclient.errors.HttpError: <HttpError 429 when requesting REDACTED_URL returned \"Too many concurrent aggregations.\". Details: \"Too many concurrent aggregations.\">\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 14, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 445, in <module>\r\n    _run()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 352, in _run\r\n    pre_tiles = date_tiles(task[\"pre_id\"])\r\n  File \".\\solution.py\", line 333, in date_tiles\r\n    hist_info = ee.Dictionary(hist_dict).getInfo() or {}\r\n                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\computedobject.py\", line 108, in getInfo\r\n    return data.computeValue(self)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 1080, in computeValue\r\n    return _execute_cloud_call(\r\n           ~~~~~~~~~~~~~~~~~~~^\r\n        _get_cloud_projects()\r\n        ^^^^^^^^^^^^^^^^^^^^^\r\n        .value()\r\n        ^^^^^^^^\r\n        .compute(body=body, project=_get_projects_path(), prettyPrint=False)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    )['result']\r\n    ^\r\n  File \"study/flood-mapping-agent\\backend\\.venv\\Lib\\site-packages\\ee\\data.py\", line 361, in _execute_cloud_call\r\n    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nee.ee_exception.EEException: Too many concurrent aggregations.\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P4__r1/v0.py",
+      "archived_sha256": "6bc83d86cbc7f98f1eb4459a6ae48696d713d86e95959425b6c89959d3081e15",
+      "source_sha256": "6bc83d86cbc7f98f1eb4459a6ae48696d713d86e95959425b6c89959d3081e15",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": false,
+        "checks": {
+          "status_equal": true,
+          "pre_status_equal": false,
+          "pre_split_index_equal": false,
+          "pre_tile_valid_pixels_equal": false,
+          "pre_selected_tiles_equal": false,
+          "pre_pooled_histogram_counts_equal": false,
+          "pre_threshold_equal": false,
+          "pre_criterion_equal": false,
+          "pre_tile_bmax_equal": false,
+          "post_status_equal": true,
+          "post_split_index_equal": true,
+          "post_tile_valid_pixels_equal": false,
+          "post_selected_tiles_equal": true,
+          "post_pooled_histogram_counts_equal": true,
+          "post_threshold_equal": true,
+          "post_criterion_equal": true,
+          "post_tile_bmax_equal": false,
+          "pre_water_raster_equal": false,
+          "post_water_raster_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": false
+        },
+        "data_flow": {
+          "passed": false
+        },
+        "agreement": {
+          "pre_water": {
+            "mismatch_pixels": 13129423,
+            "boundary_excluded_pixels": 0
+          },
+          "post_water": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          },
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          }
+        }
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P4__r1/v1.py",
+      "archived_sha256": "bf2f92217106c2eda4b7dfb78a92a81714f1e3d1d31a555029b54252e59742b9",
+      "source_sha256": "bf2f92217106c2eda4b7dfb78a92a81714f1e3d1d31a555029b54252e59742b9",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 1,
+  "final_program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P4__r1/final.py",
+  "last_generated_program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P4__r1/v1.py",
+  "final_adjudication": {
+    "phase_1_pass": false,
+    "phase_2_pass": null,
+    "strict_success": false,
+    "disposition": "AUTOMATIC_FAIL",
+    "error_code": "NUMERICAL_OR_RASTER_MISMATCH",
+    "reporting_final_cause": "NUMERICAL_OR_RASTER_MISMATCH",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": false,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}

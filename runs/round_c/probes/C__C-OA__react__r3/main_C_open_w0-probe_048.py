@@ -1,0 +1,15 @@
+import ee, json
+r=ee.Geometry.Rectangle([49850,747460,90810,788420],proj='EPSG:5070',geodesic=False)
+p=ee.Image('COPERNICUS/S1_GRD/S1B_IW_GRDH_1SDV_20170830T122203_20170830T122232_007169_00CA2C_E7BF').select(['VV','VH'])
+c=ee.ImageCollection('COPERNICUS/S1_GRD').filterBounds(r).filterDate('2017-07-01','2017-08-25').filter(ee.Filter.eq('relativeOrbitNumber_start',143)).filter(ee.Filter.eq('instrumentMode','IW')).select(['VV','VH'])
+def smooth(i):
+ return ee.Image(10).pow(i.divide(10)).setDefaultProjection(p.select('VV').projection()).focal_mean(25,'circle','meters').log10().multiply(10)
+a=smooth(p); b=smooth(c.median()); d=a.subtract(b)
+v=a.select('VV'); h=a.select('VH'); dv=d.select('VV'); dh=d.select('VH')
+w=b.select('VV').lt(-16).Or(b.select('VH').lt(-22).And(b.select('VV').lt(-13)))
+f=h.lt(-20).And(dh.lt(-3)).And(v.lt(-11.5)).Or(v.lt(-15).And(dv.lt(-3)).And(h.lt(-18))).And(w.Not())
+g=h.lt(-18.5).And(dh.lt(-2)).And(v.lt(-11)).Or(v.lt(-13).And(dv.lt(-2.5)).And(h.lt(-17.5))).And(w.Not())
+x=a.rename(['pv','ph']).addBands(b.rename(['bv','bh'])).addBands(d.rename(['dv','dh'])).addBands(ee.Image('MERIT/Hydro/v1_0_1').select('hnd'))
+print(ee.Image.cat([w.rename('prewater'),f.rename('strong'),g.rename('relaxed')]).reduceRegion(ee.Reducer.mean(),r,80,maxPixels=5000000).getInfo())
+print(x.updateMask(f).reduceRegion(ee.Reducer.mean(),r,100,maxPixels=5000000).getInfo())
+print(x.updateMask(g).reduceRegion(ee.Reducer.mean(),r,100,maxPixels=5000000).getInfo())

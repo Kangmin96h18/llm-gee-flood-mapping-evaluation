@@ -1,0 +1,83 @@
+{
+  "run_id": "B__L2_harvey_galveston_cd__C-OA__P4__r3",
+  "slot_id": "B__L2_harvey_galveston_cd__C-OA__P4__r3",
+  "setting": {
+    "sequence_number": 213,
+    "model_id": "C-OA",
+    "model": "openai/gpt-6.1-sol",
+    "condition": "P4",
+    "task_id": "L2_harvey_galveston_cd",
+    "level": "L2",
+    "planned_replicate": 3,
+    "n_versions": 1,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "openai/gpt-6.1-sol",
+    "input_tokens": 4595,
+    "output_tokens": 1296,
+    "api_calls": 1,
+    "model_actual_usd": "0.0134252",
+    "actual_openrouter_cost_usd": "0.0134252",
+    "actual_cost_complete": true,
+    "known_actual_subtotal_usd": "0.0134252",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 73.86594780010637
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": true,
+      "extraction": {
+        "rule": "tool_argument",
+        "blocks_found": 0
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "n_equal": true,
+          "mean_equal": true,
+          "std_equal": true,
+          "threshold_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 56.894159600138664
+        },
+        "agreement": {
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 1
+          }
+        }
+      },
+      "program": "programs/B__L2_harvey_galveston_cd__C-OA__P4__r3/v0.py",
+      "archived_sha256": "fb8a754770294258b38ca088123bd16135e8b9bc5281f8a530ebbe3d8880d89b",
+      "source_sha256": "fb8a754770294258b38ca088123bd16135e8b9bc5281f8a530ebbe3d8880d89b",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 0,
+  "final_program": "programs/B__L2_harvey_galveston_cd__C-OA__P4__r3/final.py",
+  "last_generated_program": "programs/B__L2_harvey_galveston_cd__C-OA__P4__r3/v0.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "user_confirmed": true
+  }
+}

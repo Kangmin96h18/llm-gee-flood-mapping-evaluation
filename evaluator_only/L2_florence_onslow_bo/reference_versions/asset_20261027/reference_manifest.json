@@ -1,0 +1,87 @@
+{
+  "task_id": "L2_florence_onslow_bo",
+  "created_utc": "2026-10-27T11:42:24.229287+00:00",
+  "review_status": "pending LONGRUN review",
+  "county_mask_status": "asset_verified",
+  "identity": "personal GEE account, deviation D1",
+  "reference_files_sha256": {
+    "flood.tif": "66858ecead68541a7859a98a165bf0cb594e79ff6c91be01a6c7ae0a82c273a8",
+    "post_water.tif": "94c25b022a1661e86826c01bf748d3125d39b83da40e78284f9871d6eedfaab8",
+    "pre_water.tif": "fdcc56e35a6ff2046fa47763a3c9ad54314a7a9e0c4ae8a3da56ec98c725d63f",
+    "result.json": "73d1b86323d8f0dde5b8f0a171a2ed69a811fae56a38424b3b25b33e03d888c1"
+  },
+  "triple_check": {
+    "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\triple_verification.json",
+    "sha256": "7e9f3a1bf229a92ec6279902d877caac9fc0fca5557a9f8c2731b3087ecc4fa3",
+    "location": "$"
+  },
+  "local_check": {
+    "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\local_verification\\comparison.json",
+    "sha256": "fe68c4734ab0f1b1e6e3890391bf266699bc38515e9c62c94fb39deb4f0c5ec8"
+  },
+  "input_domains": {
+    "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\input_domains.npz",
+    "sha256": "40824ab8578f8d32294902aba7bbf302aa80d987786420a0092909e1a1953737",
+    "location": "$"
+  },
+  "input_evidence": {
+    "vv": {
+      "pre": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\florence_onslow\\pre_VV_float64.tif",
+        "sha256": "e49314f010290e1b9e9ecf1080e954387a350ba57acca2ffdb6d60991668a37a",
+        "location": "$"
+      },
+      "post": {
+        "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_18\\florence_onslow\\post_VV_float64.tif",
+        "sha256": "06db18f6c7a405c1e520b14cf4f0e1d52b60bd70c571d119613c165f024ae5be",
+        "location": "$"
+      }
+    },
+    "input_domains": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\input_domains.npz",
+    "counts": {
+      "C": 10682674,
+      "pre": 10682674,
+      "post": 10682674,
+      "both": 10682674,
+      "jrc_known": 10682657,
+      "permanent": 608145
+    }
+  },
+  "GEE_runs": {
+    "primary1": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\reference_runs\\run_19",
+    "primary2": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\reference_runs\\run_20",
+    "alternative": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\reference_runs\\run_21"
+  },
+  "asset_verification": {
+    "path": "evaluator_only\\stage2_sealed\\longrun_20261027\\gee_runs\\run_17\\florence_onslow\\verification.json",
+    "sha256": "30582464f32c18bf1213fac45f6e39f6fd063fb4d6863368dda96092814f48c4",
+    "location": "$"
+  },
+  "source_code": {
+    "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\reference_solution.py",
+    "sha256": "560f9545349bba6e41bb901cf06ce082bae995497480538ae079e8110ffc90fb",
+    "location": "$"
+  },
+  "alternative_code": {
+    "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\alternative_solution.py",
+    "sha256": "3f5f5567a29cdde84b34c28dfa9f563fc8c0b3bc6939f0a072691e5c97d028c8",
+    "location": "$"
+  },
+  "GEE_run_records": {
+    "19": {
+      "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\reference_runs\\run_19\\verification.json",
+      "sha256": "a789918e684109c94a7eaaf7086e1660217280bc873db0370e23bad1a0379e85",
+      "location": "$"
+    },
+    "20": {
+      "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\reference_runs\\run_20\\verification.json",
+      "sha256": "1442dbdc639d630006253d7056e99b99ac41cf1650722b473099d61b018f9e26",
+      "location": "$"
+    },
+    "21": {
+      "path": "evaluator_only\\L2_florence_onslow_bo\\reference_versions\\asset_20261027\\reference_runs\\run_21\\verification.json",
+      "sha256": "82e450ca762502087cf42263051598b3f008349c050f5cc93fa36a267c1f1012",
+      "location": "$"
+    }
+  }
+}

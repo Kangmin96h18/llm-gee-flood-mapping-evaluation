@@ -1,0 +1,129 @@
+{
+  "run_id": "A_remaining__L2_harvey_w0_bo__C-DS__P1__r1",
+  "slot_id": "A__L2_harvey_w0_bo__C-DS__P1__rep1",
+  "setting": {
+    "full_plan_index": 261,
+    "model_id": "C-DS",
+    "condition": "P1",
+    "task_id": "L2_harvey_w0_bo",
+    "level": "L2",
+    "planned_replicate": 1,
+    "recorded_replicate": 1,
+    "n_versions": 2,
+    "n_probes": 0
+  },
+  "run_metrics": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "input_tokens": 10631,
+    "output_tokens": 44928,
+    "unreceived_output_tokens": 0,
+    "provider_usage_incomplete": false,
+    "api_calls": 2,
+    "model_actual_usd": "0.027667098",
+    "unknown_cost_bound_usd": "0E-9",
+    "elapsed_seconds": 607.9330714000389
+  },
+  "controller_status": "COMPLETED",
+  "controller_outcome": "public_checks_passed",
+  "version_evidence": [
+    {
+      "index": 0,
+      "public_passed": false,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": false,
+        "execution_ok": false,
+        "feedback": "Status: FAILED\nExecution: failed\nPublic check results: FAIL\n- result.json was not written\nstderr (tail):\nTraceback (most recent call last):\r\n  File \".\\_simple_entry.py\", line 14, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \".\\_simple_entry.py\", line 13, in main\r\n    exec(compile(code,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})\r\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \".\\solution.py\", line 515, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \".\\solution.py\", line 323, in main\r\n    county = county_mask.select(0)\r\n             ^^^^^^^^^^^^^^^^^^\r\nAttributeError: 'str' object has no attribute 'select'\r\n"
+      },
+      "original_automated_evidence": {
+        "automated_checks_passed": false,
+        "reason": "public checks failed"
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P1__r1/v0.py",
+      "archived_sha256": "20729b01d7a3794c8231dbc607be0f556c549e4e9e893f3ba85ade67aea5e2b4",
+      "source_sha256": "20729b01d7a3794c8231dbc607be0f556c549e4e9e893f3ba85ade67aea5e2b4",
+      "status": "extracted"
+    },
+    {
+      "index": 1,
+      "public_passed": true,
+      "extraction": {
+        "rule": "python",
+        "blocks_found": 1
+      },
+      "public_check": {
+        "passed": true,
+        "execution_ok": true,
+        "feedback": "Status: PASSED\nExecution: completed\nPublic check results: PASS\n"
+      },
+      "original_automated_evidence": {
+        "execution_ok": true,
+        "public_problems": [],
+        "automated_checks_passed": true,
+        "checks": {
+          "status_equal": true,
+          "pre_status_equal": true,
+          "pre_split_index_equal": true,
+          "pre_tile_valid_pixels_equal": true,
+          "pre_selected_tiles_equal": true,
+          "pre_pooled_histogram_counts_equal": true,
+          "pre_threshold_equal": true,
+          "pre_criterion_equal": true,
+          "pre_tile_bmax_equal": true,
+          "post_status_equal": true,
+          "post_split_index_equal": true,
+          "post_tile_valid_pixels_equal": true,
+          "post_selected_tiles_equal": true,
+          "post_pooled_histogram_counts_equal": true,
+          "post_threshold_equal": true,
+          "post_criterion_equal": true,
+          "post_tile_bmax_equal": true,
+          "pre_water_raster_equal": true,
+          "post_water_raster_equal": true,
+          "flood_raster_equal": true,
+          "b6_passed": true
+        },
+        "data_flow": {
+          "passed": true,
+          "elapsed_seconds": 350.14331299997866
+        },
+        "agreement": {
+          "pre_water": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          },
+          "post_water": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          },
+          "flood": {
+            "mismatch_pixels": 0,
+            "boundary_excluded_pixels": 0
+          }
+        }
+      },
+      "program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P1__r1/v1.py",
+      "archived_sha256": "85c1a896a6b2253b00cb478c10cf46d60b79b40227e84f62cf5963703e0c11d3",
+      "source_sha256": "85c1a896a6b2253b00cb478c10cf46d60b79b40227e84f62cf5963703e0c11d3",
+      "status": "extracted"
+    }
+  ],
+  "final_version": 1,
+  "final_program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P1__r1/final.py",
+  "last_generated_program": "programs/A_remaining__L2_harvey_w0_bo__C-DS__P1__r1/v1.py",
+  "final_adjudication": {
+    "phase_1_pass": true,
+    "phase_2_pass": true,
+    "strict_success": true,
+    "disposition": "STRICT_SUCCESS",
+    "error_code": "MANUAL_PENDING",
+    "reporting_final_cause": "MANUAL_PENDING",
+    "scoring_policy": "B34",
+    "original_automated_checks_passed": true,
+    "b34_changed": false,
+    "historical_truncation": false
+  }
+}
